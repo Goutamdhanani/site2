@@ -127,7 +127,7 @@ test('contact reports only provider-confirmed acceptance; no external email is s
 test('all public HTML pages have complete metadata, local assets and working internal links', async () => {
   const files = (await readdir(root, { recursive: true }))
     .filter(file => file.endsWith('.html') && !file.startsWith(`legacy${path.sep}`) && file !== '404.html');
-  assert.equal(files.length, 16);
+  assert.equal(files.length, 17);
   for (const file of files) {
     const html = await readFile(path.join(root, file), 'utf8');
     assert.equal((html.match(/<h1>/g) || []).length, 1, file);
@@ -159,13 +159,15 @@ test('AI discovery files expose structured public data without private work reco
   const serialized = JSON.stringify(siteData);
   assert.equal(siteData.schemaVersion, 'oddwebs.public-site-data/v1');
   assert.equal(siteData.organization.name, 'Oddwebs');
-  assert.deepEqual(siteData.products.map(product => product.name), ['Odd Ecosys', 'Odd Form', 'Oddbroadcast']);
+  assert.deepEqual(siteData.products.map(product => product.name), ['Odd Ecosys', 'Odd Form', 'Oddbroadcast', 'Kesari']);
   assert.equal(siteData.products.find(product => product.name === 'Oddbroadcast').stage, 'In development');
+  assert.equal(siteData.products.find(product => product.id === 'kesari').url, 'https://thekesari.com/');
   assert.equal(siteData.publicWork.length, 5);
-  assert.equal(siteData.pages.length, 16);
+  assert.equal(siteData.pages.length, 17);
   assert.ok(!/inventory|confidential|InventoryAvangers|BizzHouse/i.test(serialized));
 
   const llms = await readFile(path.join(root, 'llms.txt'), 'utf8');
+  assert.ok(llms.includes('[Kesari](https://oddwebs.com/products/kesari/)'));
   assert.ok(llms.includes('https://oddwebs.com/site-data.json'));
   assert.ok(llms.includes('Oddwebs is independent'));
   assert.ok(llms.includes('illustrative'));
