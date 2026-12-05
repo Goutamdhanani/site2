@@ -34,7 +34,18 @@ function sectionHead(number, eyebrow, title, action='') { return `<div class="se
 function productArt(id) {
  if (id==='odd-ecosys') return `<div class="product-art ecosystem-art" aria-hidden="true"><div class="art-line"></div><span class="art-node">◎</span><span class="art-node central">↗</span><span class="art-node">✧</span><div class="art-labels"><span>RESEARCH</span><span>REVIEW</span><span>CONNECT</span></div></div>`;
  if (id==='odd-form') return `<div class="product-art form-art" aria-hidden="true"><div class="paper back"></div><div class="paper"><span>ODD FORM <i>↗</i></span><b>A little more order.</b><div></div><div></div><div class="paper-check">✓ <small>All in one place</small></div></div></div>`;
- if (id==='kesari') return `<div class="product-art kesari-card-art"><img src="/studio/kesari-stage.webp" width="1200" height="800" loading="lazy" decoding="async" alt=""></div>`;
+ if (id==='kesari') return `<div class="product-art kesari-ticket-art" aria-hidden="true">
+  <svg class="kesari-ticket" viewBox="0 0 244 148" focusable="false">
+   <rect class="kesari-ticket-back" x="38" y="33" width="178" height="84" rx="9" transform="rotate(8 122 74)"/>
+   <g transform="rotate(-7 122 74)">
+    <path class="kesari-ticket-front" d="M33 30h120a7 7 0 0 0 14 0h44a8 8 0 0 1 8 8v72a8 8 0 0 1-8 8h-44a7 7 0 0 0-14 0H33a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8Z"/>
+    <path class="kesari-ticket-perforation" d="M160 43v62"/>
+    <text class="kesari-ticket-label" x="42" y="57">LIVE EVENTS</text>
+    <text class="kesari-ticket-name" x="41" y="91">Kesari</text>
+    <path class="kesari-ticket-mark" d="M189 61v24m-12-12h24m-20-8 16 16m0-16-16 16"/>
+   </g>
+  </svg>
+ </div>`;
  return `<div class="product-art broadcast-art" aria-hidden="true"><div class="radio-ring r1"></div><div class="radio-ring r2"></div><div class="radio-ring r3"></div><span class="broadcast-core">◉</span><span class="radio-label">START A CONVERSATION</span></div>`;
 }
 
@@ -46,10 +57,7 @@ function kesariPage(product) {
    <p>${product.intro}</p>
    ${link(product.url, 'Visit Kesari', 'button light')}
   </div>
-  <figure class="kesari-stage">
-   <img src="/studio/kesari-stage.webp" width="1200" height="800" fetchpriority="high" alt="">
-   <figcaption>Illustrative stage artwork</figcaption>
-  </figure>
+  <div class="kesari-intro-art">${productArt(product.id)}</div>
  </section>
  <section class="wrap kesari-platform" aria-labelledby="kesari-platform-title">
   <h2 id="kesari-platform-title">A night out, from lineup to ticket.</h2>

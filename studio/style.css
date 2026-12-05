@@ -57,27 +57,65 @@ body:has(.page-intro){background:var(--paper)}.page-intro{padding-top:130px}.pag
   min-height: 0;
 }
 
-.product-card.kesari .card-top {
-  min-height: 56px;
-  padding-bottom: 14px;
+.kesari-ticket-art {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #9da9b51c, transparent 65%);
 }
 
-.kesari-card-art {
-  background: #171827;
-  filter: none;
-}
-
-.kesari-card-art img,
-.kesari-stage img,
-.kesari-interface img {
+.kesari-ticket {
   display: block;
-  width: 100%;
+  width: min(220px, 85%);
+  filter: drop-shadow(4px 9px 8px #3e4b6526);
 }
 
-.kesari-card-art img {
-  height: 100%;
-  object-fit: cover;
-  object-position: center 46%;
+.kesari-ticket-back {
+  fill: #cdd4de;
+  stroke: #a9b1bd;
+}
+
+.kesari-ticket-front {
+  fill: #e1e5eb;
+  stroke: #a9b1bd;
+}
+
+.kesari-ticket-perforation {
+  fill: none;
+  stroke: #a9b1bd;
+  stroke-dasharray: 3 4;
+}
+
+.kesari-ticket-label {
+  fill: #536477;
+  font: 600 8px Inter, sans-serif;
+  letter-spacing: 1.5px;
+}
+
+.kesari-ticket-name {
+  fill: #344154;
+  font: 27px Hedvig, serif;
+}
+
+.kesari-ticket-mark {
+  fill: none;
+  stroke: #728199;
+  stroke-linecap: round;
+}
+
+.kesari-intro-art {
+  overflow: hidden;
+  border: 1px solid #cdd1d9;
+  border-radius: 12px;
+  background: #e7e9ee;
+}
+
+.kesari-intro-art .kesari-ticket-art {
+  height: auto;
+  min-height: clamp(208px, 28vw, 365px);
+}
+
+.kesari-intro-art .kesari-ticket {
+  width: clamp(210px, 62%, 345px);
 }
 
 .kesari-intro {
@@ -129,18 +167,10 @@ body:has(.page-intro){background:var(--paper)}.page-intro{padding-top:130px}.pag
   margin-top: 24px;
 }
 
-.kesari-stage,
 .kesari-interface {
   margin: 0;
 }
 
-.kesari-stage img {
-  height: auto;
-  border-radius: 14px;
-  background: #171827;
-}
-
-.kesari-stage figcaption,
 .kesari-interface figcaption {
   margin-top: 10px;
   color: #566278;
@@ -184,6 +214,8 @@ body:has(.page-intro){background:var(--paper)}.page-intro{padding-top:130px}.pag
 }
 
 .kesari-interface img {
+  display: block;
+  width: 100%;
   height: auto;
 }
 
