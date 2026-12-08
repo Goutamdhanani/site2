@@ -19,7 +19,6 @@ import PortfolioPage from './components/PortfolioPage';
 import AboutPage from './components/AboutPage';
 import ProcessPage from './components/ProcessPage';
 import BookingFlow from './components/BookingFlow';
-import ServicesPage from './components/ServicesPage';
 import NotFoundPage from './components/NotFoundPage';
 import ComplianceBanner from './components/ComplianceBanner';
 import AnalyticsDashboard from './components/AnalyticsDashboard';
@@ -49,6 +48,10 @@ export default function App() {
   });
   const [adminUser, setAdminUser] = useState(null);
   const lenisRef = useRef(null);
+
+  useEffect(() => {
+    if (currentView === 'services-page') window.location.replace('/services/#pricing');
+  }, [currentView]);
 
   // Check active admin session on mount
   useEffect(() => {
@@ -806,7 +809,7 @@ export default function App() {
           ) : currentView === 'process' ? (
             <ProcessPage onViewChange={handleViewChange} />
           ) : currentView === 'services-page' ? (
-            <ServicesPage onViewChange={handleViewChange} />
+            <a href="/services/#pricing">See current Oddwebs services and pricing</a>
           ) : currentView === 'analytics' ? (
             <AnalyticsDashboard onViewChange={handleViewChange} adminUser={adminUser} />
           ) : currentView === 'demo' ? (
