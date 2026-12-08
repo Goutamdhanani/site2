@@ -14,19 +14,17 @@ export const works = [
   { name: 'OddSpace', type: 'Creative', image: 'oddspace', scene: 'scene-space', vector: true, url: 'https://oddspace.vercel.app/', line: 'An interface from another world.', description: 'An interactive space-interface experiment with imagined planets, a catalogue, and cinematic visual exploration. Telemetry is illustrative.' }
 ];
 
-export const projectPricing = [
-  { name: 'Single web page', amount: 199, description: 'A standalone landing page for a launch, campaign, or offer.' },
-  { name: 'Website', amount: 500, description: 'A multi-page site for your business, product, or portfolio.' },
-  { name: 'Web app', amount: 699, description: 'Browser-based software for a customer or internal workflow.' },
-  { name: 'Mobile app', amount: 1500, description: 'A mobile application built around a defined set of features.' },
-  { name: 'Premium 3D design', amount: 5000, description: 'A custom digital experience with interactive 3D and motion.' },
-];
+export const projectPricing = {
+  currency: 'USD',
+  startingPrice: 199,
+  quoteNote: 'Every business has different needs. We quote each project based on its scope.',
+};
 
 export const services = [
   { name: 'Websites & commerce', text: 'Distinctive websites, product launches, editorial platforms, and online stores. Designed for the small screen as carefully as the large one.', list: 'Web development · E-commerce · CMS · Landing pages' },
   { name: 'Software & mobile', text: 'Turn a messy business process into a useful product. Custom SaaS, operational tools, and mobile experiences built around the people using them.', list: 'SaaS engineering · Mobile apps · Internal tools · APIs' },
-  { name: 'AI & automation', text: 'Connect information, reduce repetitive work, and keep people in control. Practical AI workflows with explicit checks and review points.', list: 'AI assistants · CRM workflows · Business messaging', price: 'From ₹25,000 / $900' },
-  { name: 'Brand & experience', text: 'Give your business a recognizable voice and visual language, from the first impression to the smallest interaction.', list: 'Brand identity · UI/UX · Design systems · Copywriting', price: 'Scoped to your project' },
-  { name: 'Search & performance', text: 'Make your site easier to find and easier to use. Technical SEO, structured content, accessibility, and performance improvements.', list: 'Technical SEO · Local SEO · Performance · Accessibility', price: 'From ₹1,500 / $200' },
+  { name: 'AI & automation', text: 'Connect information, reduce repetitive work, and keep people in control. Practical AI workflows with explicit checks and review points.', list: 'AI assistants · CRM workflows · Business messaging' },
+  { name: 'Brand & experience', text: 'Give your business a recognizable voice and visual language, from the first impression to the smallest interaction.', list: 'Brand identity · UI/UX · Design systems · Copywriting' },
+  { name: 'Search & performance', text: 'Make your site easier to find and easier to use. Technical SEO, structured content, accessibility, and performance improvements.', list: 'Technical SEO · Local SEO · Performance · Accessibility' },
   { name: 'Interactive experiences', text: 'Create moments people remember. Art-directed product pages, spatial interfaces, and purposeful motion for ambitious brands.', list: 'Interactive 3D · Creative development · Motion design' }
 ];

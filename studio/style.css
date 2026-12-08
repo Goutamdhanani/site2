@@ -81,6 +81,13 @@ body:has(.page-intro){background:var(--paper)}.page-intro{padding-top:130px}.pag
 }
 
 .project-pricing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding-block: 24px;
+  border-block: 1px solid #cdd1d9;
   margin-bottom: clamp(40px, 7vw, 88px);
   scroll-margin-top: 85px;
 }
@@ -90,58 +97,14 @@ body:has(.page-intro){background:var(--paper)}.page-intro{padding-top:130px}.pag
   letter-spacing: -.035em;
 }
 
-.project-pricing-heading p,
-.project-price-description {
+.project-pricing-heading p {
   color: #4e5c70;
   line-height: 1.55;
-}
-
-.project-pricing-heading p {
   margin-top: 10px;
-}
-
-.project-pricing-list {
-  margin: 24px 0;
-  border-top: 1px solid #cdd1d9;
-}
-
-.project-price {
-  display: grid;
-  grid-template-columns: minmax(150px, .75fr) minmax(0, 1.5fr) auto;
-  align-items: baseline;
-  gap: 12px 24px;
-  padding-block: 17px;
-  border-bottom: 1px solid #cdd1d9;
-}
-
-.project-price dt {
-  font-weight: 650;
-}
-
-.project-price dd {
-  margin: 0;
-}
-
-.project-price-amount {
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-  white-space: nowrap;
 }
 
 .contact-pricing-link {
   color: #354461;
   text-decoration: underline;
   text-underline-offset: .2em;
-}
-
-@media (max-width: 640px) {
-  .project-price {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .project-price-description {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    font-size: 14px;
-  }
 }
