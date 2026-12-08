@@ -17,7 +17,7 @@ export const works = [
 export const projectPricing = {
   currency: 'USD',
   startingPrice: 199,
-  quoteNote: 'Every business has different needs. We quote each project based on its scope.',
+  quoteNote: 'We quote each project separately based on its scope.',
 };
 
 export const services = [

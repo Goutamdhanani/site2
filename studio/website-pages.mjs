@@ -2,9 +2,114 @@ export const websiteRoutes = {
   smallBusiness: '/services/small-business-web-design/',
   contractors: '/services/contractor-web-design/',
   cost: '/guides/small-business-website-cost/',
+  webDevelopment: '/services/web-development/',
+  ecommerce: '/services/ecommerce-development/',
+  mobile: '/services/mobile-app-development/',
+  software: '/services/custom-software-development/',
 };
 
 export const websiteQuote = `/contact/?subject=${encodeURIComponent('Websites & commerce')}`;
+
+export const developmentPages = [
+  {
+    route: websiteRoutes.webDevelopment,
+    title: 'Web Development Company for the US & Canada',
+    description: 'Custom web development for US and Canadian teams. Build a marketing site, CMS, or redesign with a written scope and handoff from Oddwebs.',
+    label: 'CUSTOM WEBSITES & CMS',
+    heading: 'Web development <br><em>services.</em>',
+    lead: 'Oddwebs is a founder-led web development company building custom websites for teams in the United States and Canada. Work directly with the studio on a new site, a redesign, or a website your staff can update.',
+    quoteSubject: 'Web development',
+    body: `
+      <h2>Build around the job the website needs to do</h2>
+      <p>For a B2B company, the job may be helping buyers compare services and request a demo. For a professional firm, it may be giving editors control over service pages and resource libraries. We plan the page structure and priority user journeys around that job, then decide which pages and integrations belong in the first release.</p>
+      <ul>
+        <li><strong>Custom website development.</strong> Build responsive pages and reusable components for recurring content like services, case studies, and articles.</li>
+        <li><strong>Content management.</strong> Define the page types your staff should edit, who can publish, and what content needs to move from the current site.</li>
+        <li><strong>Website redesign and migration.</strong> Identify URLs that still earn traffic, map redirects for changed pages, and test forms and analytics before launch.</li>
+        <li><strong>Business integrations.</strong> Scope enquiry routing, booking tools, and CRM connections around the systems your team already uses.</li>
+      </ul>
+
+      <h2>See how a live site handles a real workflow</h2>
+      <p>We built <a href="https://thekesari.com/">Kesari, a live event and ticketing website</a>. Its pages give visitors ways to browse shows, check event details, and reach booking. Explore more <a href="/work/">website and interface examples</a> for different ways to structure content and navigation.</p>
+
+      <h2>Plan your web development quote</h2>
+      <p>Share your current URL if you have one, the audiences you serve, the content you want staff to maintain, and the integrations the site needs. Oddwebs works remotely from Bengaluru, India. For US and Canadian teams, we agree on review times, who will manage hosting and domain access, and the USD quote before development.</p>
+      <p>For a store, explore <a href="${websiteRoutes.ecommerce}">ecommerce website development</a>. For a business workflow with accounts and data, see <a href="${websiteRoutes.software}">custom software development</a>.</p>`,
+  },
+  {
+    route: websiteRoutes.ecommerce,
+    title: 'Ecommerce Website Development for the US & Canada',
+    description: 'Ecommerce website development for US and Canadian businesses. Scope your catalog, storefront, checkout, shipping, and order workflows with Oddwebs.',
+    label: 'ONLINE STORES',
+    heading: 'Ecommerce website <br><em>development.</em>',
+    lead: 'Oddwebs builds and redesigns ecommerce websites for US and Canadian businesses. We plan how buyers find products and check out, and how your team maintains products and handles orders after launch.',
+    quoteSubject: 'Ecommerce development',
+    body: `
+      <h2>Build a storefront that fits your catalog</h2>
+      <p>A focused collection may need a handful of well-organized product pages. A larger catalog may need filters, product variants, stock states, and a way for staff to update products in bulk. Decide which of those jobs your current platform already handles before scoping custom work.</p>
+      <ul>
+        <li><strong>Product discovery.</strong> Plan collections, product details, search, and mobile browsing so buyers can find and compare the right items.</li>
+        <li><strong>Checkout and fulfillment.</strong> Scope payment providers, delivery or pickup options, order confirmation, and what your staff needs to see when an order arrives.</li>
+        <li><strong>Store migration.</strong> Decide what product data and categories will move, map changed URLs, and test stock and order flows while the old store is still available.</li>
+      </ul>
+
+      <h2>Get the US and Canadian buying details right</h2>
+      <p>Tell us where you sell and ship, what prices customers should see in USD or CAD, and which payment and fulfillment services you already use. We can scope the address formats, shipping rules, and storefront tax settings your team supplies. Before launch, test representative orders for each region you plan to serve.</p>
+
+      <h2>Explore the storefront experience</h2>
+      <p><a href="/#project-oddshoe">OddShoe</a> is our interactive storefront demo for collection browsing, wishlists, and shopping-bag behavior. For the operational side, <a href="/products/odd-form/">Odd Form</a> is a live application for managing orders, customer and supplier records, and order documents.</p>
+
+      <h2>Get a quote for your store</h2>
+      <p>Share your catalog size, current store URL or product data, sales regions, and any inventory or shipping tools the site needs to connect. We work remotely with US and Canadian teams from Bengaluru, India, and quote the agreed store scope in USD. For a site without checkout, see our <a href="${websiteRoutes.webDevelopment}">web development services</a>.</p>`,
+  },
+  {
+    route: websiteRoutes.mobile,
+    title: 'Mobile App Development for the US & Canada',
+    description: 'Mobile app development for US and Canadian teams. Plan an iOS or Android app, prototype the main workflow, and scope testing and release with Oddwebs.',
+    label: 'IOS & ANDROID',
+    heading: 'Mobile app <br><em>development.</em>',
+    lead: 'Oddwebs provides mobile app development for founders and businesses in the US and Canada. We can help you plan a first release, design the mobile experience, or build around a product or backend you already use.',
+    quoteSubject: 'Mobile app development',
+    body: `
+      <h2>Start with the workflow people need on a phone</h2>
+      <p>A customer may need to book an appointment or check an order. A field worker may need to capture updates while away from a desk. We identify that core task, then scope the screens, permissions, connectivity, and data required for it to work reliably.</p>
+      <ul>
+        <li><strong>Prototype the first version.</strong> Map onboarding, navigation, and empty or error states before committing to a larger build.</li>
+        <li><strong>Choose the platforms for your users.</strong> Decide whether to launch on iOS, Android, or both. Discuss device features, offline needs, and whether a shared codebase fits the scope.</li>
+        <li><strong>Connect the app to your systems.</strong> Plan authentication, APIs, notifications, or operational dashboards as required by the project.</li>
+        <li><strong>Prepare for launch.</strong> Agree on target devices, acceptance tests, store assets, who controls the developer accounts, and who will handle updates.</li>
+      </ul>
+
+      <h2>Inspect a mobile interface example</h2>
+      <p><a href="/#project-odddoctor">OddDoctor</a> is a public product interface demo that explores appointment cards and an oral-health dashboard using illustrative data. It shows how we organize several tasks into a small-screen interface.</p>
+
+      <h2>Scope the first release and get a quote</h2>
+      <p>Send the main task users need to complete, which platforms matter, and any existing designs or API documentation. Include your time zone and who will review milestones. Oddwebs works remotely from Bengaluru, India, and agrees the release scope and quote in USD with US and Canadian teams. For an app that also requires back-office workflows, see <a href="${websiteRoutes.software}">custom software development</a>.</p>`,
+  },
+  {
+    route: websiteRoutes.software,
+    title: 'Custom Software Development for the US & Canada',
+    description: 'Custom software development for US and Canadian businesses. Build web apps, customer portals, or internal tools around your workflows with Oddwebs.',
+    label: 'BUSINESS SOFTWARE & WEB APPS',
+    heading: 'Custom software <br><em>development.</em>',
+    lead: 'Oddwebs builds custom software for teams in the US and Canada. We work directly with your team to turn a business process into a web application, customer portal, or internal tool.',
+    quoteSubject: 'Custom software development',
+    body: `
+      <h2>Design around the process your team needs to run</h2>
+      <p>We start by walking through an ordinary case and the exceptions. We identify where information enters the system, who approves changes, which records need to stay in sync, and what people need to see to finish their work. That gives us a first release we can test against actual tasks.</p>
+      <ul>
+        <li><strong>Customer and partner portals.</strong> Give users a way to submit requests, find documents, or track status with the right access for their role.</li>
+        <li><strong>Internal applications.</strong> Connect records, dashboards, and approvals for work such as order management, inventory, and reporting.</li>
+        <li><strong>Integrations and migration.</strong> Agree which system owns each record, what data to import, and how the team will handle errors, retries, or incomplete records.</li>
+      </ul>
+
+      <h2>Review examples of real workflows</h2>
+      <p><a href="/products/odd-form/">Odd Form</a> is a live order-management workspace for agencies and shops. Its project scope covers orders, customer and supplier records, and PDF order documents. Our <a href="/work/#private">confidential inventory and point-of-sale project</a> covers product records, barcode workflows, checkout, receipts, returns, and role-based approvals.</p>
+
+      <h2>What we need to quote a software project</h2>
+      <p>Share the current workflow, user roles, systems involved, and an example of where work slows down. Include any hosting, data retention, or access requirements your team has already agreed on. We work from Bengaluru, India, and set review times and written USD quotes with teams in both countries. If your first release is mainly for people using phones in the field, see <a href="${websiteRoutes.mobile}">mobile app development</a>.</p>`,
+  },
+];
 
 export const websitePages = [
   {

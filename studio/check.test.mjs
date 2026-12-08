@@ -127,7 +127,22 @@ test('contact reports only provider-confirmed acceptance; no external email is s
 test('all public HTML pages have complete metadata, local assets and working internal links', async () => {
   const files = (await readdir(root, { recursive: true }))
     .filter(file => file.endsWith('.html') && !file.startsWith(`legacy${path.sep}`) && file !== '404.html');
-  assert.equal(files.length, 19);
+  assert.equal(files.length, 23);
+  const contact = await readFile(path.join(root, 'contact', 'index.html'), 'utf8');
+  const services = await readFile(path.join(root, 'services', 'index.html'), 'utf8');
+  for (const [slug, subject] of [
+    ['web-development', 'Web development'],
+    ['ecommerce-development', 'Ecommerce development'],
+    ['mobile-app-development', 'Mobile app development'],
+    ['custom-software-development', 'Custom software development'],
+  ]) {
+    const service = await readFile(path.join(root, 'services', slug, 'index.html'), 'utf8');
+    assert.ok(services.includes(`/services/${slug}/`), `${slug}: missing service hub link`);
+    assert.ok(service.includes(`/contact/?subject=${encodeURIComponent(subject)}`), `${slug}: missing quote link`);
+    assert.ok(contact.includes(`<option>${subject}</option>`), `${slug}: missing contact subject`);
+    assert.ok(service.includes('Projects start at $199 USD.'), `${slug}: missing starting price`);
+    assert.ok(service.includes('We quote each project separately based on its scope.'), `${slug}: missing quote policy`);
+  }
   for (const file of files) {
     const html = await readFile(path.join(root, file), 'utf8');
     assert.equal((html.match(/<h1>/g) || []).length, 1, file);
@@ -162,7 +177,7 @@ test('AI discovery files expose structured public data without private work reco
   assert.deepEqual(siteData.products.map(product => product.name), ['Odd Ecosys', 'Odd Form', 'Oddbroadcast']);
   assert.equal(siteData.products.find(product => product.name === 'Oddbroadcast').stage, 'In development');
   assert.equal(siteData.publicWork.length, 5);
-  assert.equal(siteData.pages.length, 19);
+  assert.equal(siteData.pages.length, 23);
   const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]).sort(),
     siteData.pages.map(page => page.url).sort());
