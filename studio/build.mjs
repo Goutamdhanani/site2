@@ -6,7 +6,10 @@ import { frameHeader, frameFooter, referenceHome, referenceWork } from './refere
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const out = path.join(root, 'dist');
-const googleSiteVerification = "<meta name=\"google-site-verification\" content=\"r1-gpy_bDsp9kM8BaYbUUjhlTJ52_UiknnYtLj4euhc\">";
+const searchVerification = [
+ "<meta name=\"google-site-verification\" content=\"r1-gpy_bDsp9kM8BaYbUUjhlTJ52_UiknnYtLj4euhc\">",
+ '<meta name="msvalidate.01" content="55F20EBA68DC31FCE18510166B4824B5">',
+].join('');
 const arrow = '<span aria-hidden="true">↗</span>';
 const mark = '<span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>';
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -28,7 +31,7 @@ function shell(title, description, content, route='/', active='') {
   ]
  };
  const jsonLd = JSON.stringify(schema).replaceAll('<','\\u003c');
- return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${route === '/' ? googleSiteVerification : ''}<title>${esc(title)} — Oddwebs</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#0c0e0c"><link rel="canonical" href="${company.url}${route}"><link rel="icon" href="/logo.png" type="image/png"><link rel="alternate" type="application/json" href="/site-data.json" title="Oddwebs public site data"><link rel="alternate" type="text/plain" href="/llms.txt" title="Oddwebs AI-readable site index"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)} — Oddwebs"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${company.url}${route}"><meta property="og:image" content="${company.url}/studio/social.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preload" href="/studio/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/studio/style.css"><script type="application/ld+json">${jsonLd}</script><script src="/studio/site.js" defer></script></head><body>${frameHeader()}<main id="main" tabindex="-1">${content}</main>${frameFooter()}</body></html>`;
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${route === '/' ? searchVerification : ''}<title>${esc(title)} — Oddwebs</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#0c0e0c"><link rel="canonical" href="${company.url}${route}"><link rel="icon" href="/logo.png" type="image/png"><link rel="alternate" type="application/json" href="/site-data.json" title="Oddwebs public site data"><link rel="alternate" type="text/plain" href="/llms.txt" title="Oddwebs AI-readable site index"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)} — Oddwebs"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${company.url}${route}"><meta property="og:image" content="${company.url}/studio/social.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preload" href="/studio/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/studio/style.css"><script type="application/ld+json">${jsonLd}</script><script src="/studio/site.js" defer></script></head><body>${frameHeader()}<main id="main" tabindex="-1">${content}</main>${frameFooter()}</body></html>`;
 }
 function intro(eyebrow, title, copy) { return `<section class="page-intro wrap">${tag(eyebrow)}<h1>${title}</h1><p>${copy}</p></section>`; }
 function sectionHead(number, eyebrow, title, action='') { return `<div class="section-head"><div><span class="section-number">${number} /</span>${tag(eyebrow)}<h2>${title}</h2></div>${action}</div>`; }
