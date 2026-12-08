@@ -146,6 +146,7 @@ test('all public HTML pages have complete metadata, local assets and working int
   for (const file of files) {
     const html = await readFile(path.join(root, file), 'utf8');
     assert.equal((html.match(/<h1>/g) || []).length, 1, file);
+    assert.doesNotMatch(html, /Bangalore|Bengaluru|Asia\/Kolkata|UTC\+5:30/i, `${file}: studio location`);
     for (const snippet of [
       'name="description"',
       'rel="canonical"',
@@ -174,6 +175,8 @@ test('AI discovery files expose structured public data without private work reco
   const serialized = JSON.stringify(siteData);
   assert.equal(siteData.schemaVersion, 'oddwebs.public-site-data/v1');
   assert.equal(siteData.organization.name, 'Oddwebs');
+  assert.deepEqual(siteData.organization.areaServed, ['United States', 'Canada']);
+  assert.doesNotMatch(serialized, /Bangalore|Bengaluru/i);
   assert.deepEqual(siteData.products.map(product => product.name), ['Odd Ecosys', 'Odd Form', 'Oddbroadcast']);
   assert.equal(siteData.products.find(product => product.name === 'Oddbroadcast').stage, 'In development');
   assert.equal(siteData.publicWork.length, 5);
@@ -187,6 +190,7 @@ test('AI discovery files expose structured public data without private work reco
   assert.ok(llms.includes('https://oddwebs.com/site-data.json'));
   assert.ok(llms.includes('Oddwebs is independent'));
   assert.ok(llms.includes('illustrative'));
+  assert.doesNotMatch(llms, /Bangalore|Bengaluru/i);
   assert.ok(!/inventory|confidential|InventoryAvangers|BizzHouse/i.test(llms));
 
   const robots = await readFile(path.join(root, 'robots.txt'), 'utf8');

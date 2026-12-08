@@ -22,7 +22,6 @@ async function configureSmoothScroll(){
  }catch{/* Native scrolling remains available if the enhancement cannot load. */}
 }
 configureSmoothScroll();reduced.addEventListener('change',configureSmoothScroll);
-const clock=()=>document.querySelectorAll('.local-time').forEach(el=>{el.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'}).format(new Date());});clock();setInterval(clock,30000);
 
 // Keep the content readable before JavaScript runs; enhance its reading rhythm on scroll.
 const wordBlocks=[...document.querySelectorAll('.scroll-words')];

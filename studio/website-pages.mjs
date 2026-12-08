@@ -33,7 +33,7 @@ export const developmentPages = [
       <p>We built <a href="https://thekesari.com/">Kesari, a live event and ticketing website</a>. Its pages give visitors ways to browse shows, check event details, and reach booking. Explore more <a href="/work/">website and interface examples</a> for different ways to structure content and navigation.</p>
 
       <h2>Plan your web development quote</h2>
-      <p>Share your current URL if you have one, the audiences you serve, the content you want staff to maintain, and the integrations the site needs. Oddwebs works remotely from Bengaluru, India. For US and Canadian teams, we agree on review times, who will manage hosting and domain access, and the USD quote before development.</p>
+      <p>Share your current URL if you have one, the audiences you serve, the content you want staff to maintain, and the integrations the site needs. Before development starts, we agree on review dates, who will manage hosting and domain access, and a written quote in USD.</p>
       <p>For a store, explore <a href="${websiteRoutes.ecommerce}">ecommerce website development</a>. For a business workflow with accounts and data, see <a href="${websiteRoutes.software}">custom software development</a>.</p>`,
   },
   {
@@ -60,7 +60,7 @@ export const developmentPages = [
       <p><a href="/#project-oddshoe">OddShoe</a> is our interactive storefront demo for collection browsing, wishlists, and shopping-bag behavior. For the operational side, <a href="/products/odd-form/">Odd Form</a> is a live application for managing orders, customer and supplier records, and order documents.</p>
 
       <h2>Get a quote for your store</h2>
-      <p>Share your catalog size, current store URL or product data, sales regions, and any inventory or shipping tools the site needs to connect. We work remotely with US and Canadian teams from Bengaluru, India, and quote the agreed store scope in USD. For a site without checkout, see our <a href="${websiteRoutes.webDevelopment}">web development services</a>.</p>`,
+      <p>Share your catalog size, current store URL or product data, sales regions, and any inventory or shipping tools the site needs to connect. We’ll use these details to scope the storefront and integrations and prepare a written quote in USD. For a site without checkout, see our <a href="${websiteRoutes.webDevelopment}">web development services</a>.</p>`,
   },
   {
     route: websiteRoutes.mobile,
@@ -84,7 +84,7 @@ export const developmentPages = [
       <p><a href="/#project-odddoctor">OddDoctor</a> is a public product interface demo that explores appointment cards and an oral-health dashboard using illustrative data. It shows how we organize several tasks into a small-screen interface.</p>
 
       <h2>Scope the first release and get a quote</h2>
-      <p>Send the main task users need to complete, which platforms matter, and any existing designs or API documentation. Include your time zone and who will review milestones. Oddwebs works remotely from Bengaluru, India, and agrees the release scope and quote in USD with US and Canadian teams. For an app that also requires back-office workflows, see <a href="${websiteRoutes.software}">custom software development</a>.</p>`,
+      <p>Send the main task users need to complete, which platforms matter, and any existing designs or API documentation. Include your time zone and who will review milestones. We’ll agree on the features for your first release and provide a written quote in USD. For an app that also requires back-office workflows, see <a href="${websiteRoutes.software}">custom software development</a>.</p>`,
   },
   {
     route: websiteRoutes.software,
@@ -92,7 +92,7 @@ export const developmentPages = [
     description: 'Custom software development for US and Canadian businesses. Build web apps, customer portals, or internal tools around your workflows with Oddwebs.',
     label: 'BUSINESS SOFTWARE & WEB APPS',
     heading: 'Custom software <br><em>development.</em>',
-    lead: 'Oddwebs builds custom software for teams in the US and Canada. We work directly with your team to turn a business process into a web application, customer portal, or internal tool.',
+    lead: 'Oddwebs is an independent design and development studio serving teams in the US and Canada. We build web applications, customer portals, and internal tools around how your team works.',
     quoteSubject: 'Custom software development',
     body: `
       <h2>Design around the process your team needs to run</h2>
@@ -107,7 +107,7 @@ export const developmentPages = [
       <p><a href="/products/odd-form/">Odd Form</a> is a live order-management workspace for agencies and shops. Its project scope covers orders, customer and supplier records, and PDF order documents. Our <a href="/work/#private">confidential inventory and point-of-sale project</a> covers product records, barcode workflows, checkout, receipts, returns, and role-based approvals.</p>
 
       <h2>What we need to quote a software project</h2>
-      <p>Share the current workflow, user roles, systems involved, and an example of where work slows down. Include any hosting, data retention, or access requirements your team has already agreed on. We work from Bengaluru, India, and set review times and written USD quotes with teams in both countries. If your first release is mainly for people using phones in the field, see <a href="${websiteRoutes.mobile}">mobile app development</a>.</p>`,
+      <p>Share the current workflow, user roles, systems involved, and an example of where work slows down. Include any hosting, data retention, or access requirements your team has already agreed on. We’ll use that information to agree on milestones and prepare a written quote in USD. If your first release is mainly for people using phones in the field, see <a href="${websiteRoutes.mobile}">mobile app development</a>.</p>`,
   },
 ];
 
@@ -131,7 +131,7 @@ export const websitePages = [
       <p>If you have an existing site, share the pages that still bring enquiries or appear in search. We can plan which URLs should stay, which pages need redirects, and how to check calls, forms, and booking links after the switch. Share access requirements early so hosting, domain, and editing responsibilities can go into the quote.</p>
 
       <h2>Work directly with the studio</h2>
-      <p>We work remotely from Bengaluru, India. For US and Canadian projects, we agree on a time for live reviews, use written project updates, and confirm the scope and costs in USD. For examples, explore <a href="/work/">our interactive website demos</a> or <a href="https://thekesari.com/">Kesari, a live events and ticketing website we built</a>.</p>
+      <p>We agree on a review schedule, share written project updates, and provide a written quote in USD. For examples, explore <a href="/work/">our interactive website demos</a> or <a href="https://thekesari.com/">Kesari, a live events and ticketing website we built</a>.</p>
       <p>Comparing proposals? Use our <a href="${websiteRoutes.cost}">small business website cost guide</a> to check what each quote includes.</p>`,
   },
   {
