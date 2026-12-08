@@ -127,7 +127,7 @@ test('contact reports only provider-confirmed acceptance; no external email is s
 test('all public HTML pages have complete metadata, local assets and working internal links', async () => {
   const files = (await readdir(root, { recursive: true }))
     .filter(file => file.endsWith('.html') && !file.startsWith(`legacy${path.sep}`) && file !== '404.html');
-  assert.equal(files.length, 16);
+  assert.equal(files.length, 19);
   for (const file of files) {
     const html = await readFile(path.join(root, file), 'utf8');
     assert.equal((html.match(/<h1>/g) || []).length, 1, file);
@@ -162,7 +162,10 @@ test('AI discovery files expose structured public data without private work reco
   assert.deepEqual(siteData.products.map(product => product.name), ['Odd Ecosys', 'Odd Form', 'Oddbroadcast']);
   assert.equal(siteData.products.find(product => product.name === 'Oddbroadcast').stage, 'In development');
   assert.equal(siteData.publicWork.length, 5);
-  assert.equal(siteData.pages.length, 16);
+  assert.equal(siteData.pages.length, 19);
+  const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
+  assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]).sort(),
+    siteData.pages.map(page => page.url).sort());
   assert.ok(!/inventory|confidential|InventoryAvangers|BizzHouse/i.test(serialized));
 
   const llms = await readFile(path.join(root, 'llms.txt'), 'utf8');

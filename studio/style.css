@@ -108,3 +108,27 @@ body:has(.page-intro){background:var(--paper)}.page-intro{padding-top:130px}.pag
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+
+.website-resources {
+  padding-top: clamp(40px, 7vw, 88px);
+}
+
+.website-links {
+  display: grid;
+  border-top: 1px solid #bfc6d2;
+}
+
+.website-links a {
+  justify-content: space-between;
+  min-height: 48px;
+  padding-block: 13px;
+  border-bottom: 1px solid #bfc6d2;
+  font-size: 15px;
+}
+
+.website-links a:hover,
+.website-reading a {
+  color: #394c69;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
