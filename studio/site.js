@@ -85,7 +85,10 @@ filters.forEach(button=>button.addEventListener('click',()=>{let count=0;filters
 
 const form=document.querySelector('#contact-form');
 if(form){
- const subject=new URLSearchParams(location.search).get('subject');
+ const params = new URLSearchParams(location.search);
+ const subject = params.get('subject');
+ const sourcePage = params.get('source');
+ let pendingSubmission;
  if(subject && [...form.elements.subject.options].some(o=>o.value===subject))form.elements.subject.value=subject;
  const output=document.querySelector('#form-status');
  const getValues=()=>Object.fromEntries(new FormData(form).entries());
@@ -94,13 +97,19 @@ if(form){
   e.preventDefault();
   if (!form.reportValidity()) return;
   const button = form.querySelector('[type="submit"]');
+  if (button.disabled) return;
   button.disabled = true;
   output.textContent = 'Sending your enquiry…';
   try {
+   const values = { ...getValues(), sourcePage };
+   const serialized = JSON.stringify(values);
+   if (pendingSubmission?.serialized !== serialized) {
+    pendingSubmission = { serialized, id: globalThis.crypto?.randomUUID?.() };
+   }
    const response = await fetch('/api/contact', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(getValues()),
+    body: JSON.stringify({ ...values, submissionId: pendingSubmission.id }),
     signal: AbortSignal.timeout(15000),
    });
    if (response.status === 429) {
@@ -109,6 +118,7 @@ if(form){
    }
    if (!response.ok || (await response.json()).success !== true) throw new Error('Not delivered');
    output.textContent = 'Thank you. Your enquiry was sent.';
+   pendingSubmission = undefined;
    form.reset();
   } catch {
    output.textContent = 'Your enquiry could not be confirmed. Your details are still here. Use “Open in email” or email goutamdhanani@gmail.com directly.';

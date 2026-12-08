@@ -34,6 +34,8 @@ test('enquiries reject injection, invalid fields and bot submissions', () => {
   assert.equal(validateEnquiry({ ...valid, message: undefined }).message, '');
   assert.equal(validateEnquiry({ ...valid, message: 'x'.repeat(5001) }), null);
   assert.equal(validateEnquiry(valid).email, valid.email);
+  assert.equal(validateEnquiry({ ...valid, sourcePage: 'https://example.com/?email=private', submissionId: 'invalid' }).sourcePage, '/contact/');
+  assert.equal(validateEnquiry({ ...valid, submissionId: 'invalid' }).submissionId, null);
 });
 
 test('contact endpoint applies shared per-IP rate limiting and fails closed', async () => {
@@ -98,20 +100,29 @@ test('contact reports only provider-confirmed acceptance; no external email is s
       assert.equal(res.data.success, false);
     }
 
-    let archived = false;
-    const res = response();
-    await createHandler(
-      async payload => {
+    const sourcePage = '/services/custom-software-development/';
+    const submissionId = '55991b6a-aaab-4cf3-af0a-844b287438de';
+    const receipts = [];
+    const handler = createHandler(
+      async (payload, options) => {
         assert.equal(payload.replyTo, valid.email);
-        assert.equal(payload.text, `Name: ${valid.name}\nEmail: ${valid.email}\nTopic: ${valid.subject}\n\nNotes:\n${valid.message}`);
+        assert.equal(payload.text, `Name: ${valid.name}\nEmail: ${valid.email}\nTopic: ${valid.subject}\nService page: https://oddwebs.com${sourcePage}\n\nNotes:\n${valid.message}`);
+        assert.deepEqual(options, { idempotencyKey: `oddwebs-contact/${submissionId}` });
         return { data: { id: 'local-mock' } };
       },
-      async data => { assert.equal(data.message, valid.message); archived = true; },
+      async (data, receiptId) => {
+        assert.equal(data.message, valid.message);
+        assert.equal(data.sourcePage, sourcePage);
+        receipts.push(receiptId);
+      },
       allowLimiter,
-    )(request(valid), res);
-    assert.equal(res.code, 200);
-    assert.equal(res.data.success, true);
-    assert.equal(archived, true);
+    );
+    for (const res of [response(), response()]) {
+      await handler(request({ ...valid, sourcePage, submissionId }), res);
+      assert.equal(res.code, 200);
+      assert.equal(res.data.success, true);
+    }
+    assert.deepEqual(receipts, ['local-mock', 'local-mock']);
   } finally {
     for (const [key, value] of [
       ['RESEND_API_KEY', prior.key],
@@ -127,9 +138,12 @@ test('contact reports only provider-confirmed acceptance; no external email is s
 test('all public HTML pages have complete metadata, local assets and working internal links', async () => {
   const files = (await readdir(root, { recursive: true }))
     .filter(file => file.endsWith('.html') && !file.startsWith(`legacy${path.sep}`) && file !== '404.html');
-  assert.equal(files.length, 23);
+  assert.equal(files.length, 24);
+  const home = await readFile(path.join(root, 'index.html'), 'utf8');
   const contact = await readFile(path.join(root, 'contact', 'index.html'), 'utf8');
   const services = await readFile(path.join(root, 'services', 'index.html'), 'utf8');
+  const selectedWork = await readFile(path.join(root, 'work', 'index.html'), 'utf8');
+  assert.ok(selectedWork.includes('href="/work/kesari/"'));
   for (const [slug, subject] of [
     ['web-development', 'Web development'],
     ['ecommerce-development', 'Ecommerce development'],
@@ -137,8 +151,9 @@ test('all public HTML pages have complete metadata, local assets and working int
     ['custom-software-development', 'Custom software development'],
   ]) {
     const service = await readFile(path.join(root, 'services', slug, 'index.html'), 'utf8');
+    assert.ok(home.includes(`href="/services/${slug}/"`), `${slug}: missing homepage link`);
     assert.ok(services.includes(`/services/${slug}/`), `${slug}: missing service hub link`);
-    assert.ok(service.includes(`/contact/?subject=${encodeURIComponent(subject)}`), `${slug}: missing quote link`);
+    assert.ok(service.includes(`/contact/?subject=${encodeURIComponent(subject)}&amp;source=${encodeURIComponent(`/services/${slug}/`)}`), `${slug}: missing quote link or attribution`);
     assert.ok(contact.includes(`<option>${subject}</option>`), `${slug}: missing contact subject`);
     assert.ok(service.includes('Projects start at $199 USD.'), `${slug}: missing starting price`);
     assert.ok(service.includes('We quote each project separately based on its scope.'), `${slug}: missing quote policy`);
@@ -180,7 +195,8 @@ test('AI discovery files expose structured public data without private work reco
   assert.deepEqual(siteData.products.map(product => product.name), ['Odd Ecosys', 'Odd Form', 'Oddbroadcast']);
   assert.equal(siteData.products.find(product => product.name === 'Oddbroadcast').stage, 'In development');
   assert.equal(siteData.publicWork.length, 5);
-  assert.equal(siteData.pages.length, 23);
+  assert.equal(siteData.caseStudies[0].page, 'https://oddwebs.com/work/kesari/');
+  assert.equal(siteData.pages.length, 24);
   const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]).sort(),
     siteData.pages.map(page => page.url).sort());
@@ -190,6 +206,7 @@ test('AI discovery files expose structured public data without private work reco
   assert.ok(llms.includes('https://oddwebs.com/site-data.json'));
   assert.ok(llms.includes('Oddwebs is independent'));
   assert.ok(llms.includes('illustrative'));
+  assert.ok(llms.includes('https://oddwebs.com/work/kesari/'));
   assert.doesNotMatch(llms, /Bangalore|Bengaluru/i);
   assert.ok(!/inventory|confidential|InventoryAvangers|BizzHouse/i.test(llms));
 

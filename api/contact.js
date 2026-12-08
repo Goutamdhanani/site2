@@ -2,11 +2,14 @@ import { Resend } from 'resend';
 import { createClient } from '@supabase/supabase-js';
 import { Ratelimit } from '@upstash/ratelimit';
 import { Redis } from '@upstash/redis';
-import { createHmac, randomUUID } from 'node:crypto';
+import { createHmac } from 'node:crypto';
 import { isIP } from 'node:net';
+import { websiteRoutes } from '../studio/website-pages.mjs';
 
 const CONTACT_LIMIT = 5;
 const CONTACT_WINDOW = '10 m';
+const QUOTE_SOURCES = new Set(['/services/', ...Object.values(websiteRoutes)]);
+const SUBMISSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 let sharedRateLimiter;
 
 function getRateLimiter() {
@@ -34,19 +37,19 @@ function clientKey(req) {
   return createHmac('sha256', secret).update(address).digest('hex');
 }
 
-async function storeEnquiry(data) {
+async function storeEnquiry(data, receiptId) {
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return false;
   const db = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
-  const { error } = await db.from('leads').insert({
-    lead_id: `studio-${randomUUID()}`,
+  const { error } = await db.from('leads').upsert({
+    lead_id: `studio-${receiptId}`,
     name: data.name,
     email: data.email,
     description: data.message,
     services: [data.subject],
     source: 'studio-contact',
-    landing_page: '/contact/',
+    landing_page: data.sourcePage,
     priority: 'Medium',
-  });
+  }, { onConflict: 'lead_id', ignoreDuplicates: true });
   if (error) throw new Error('Enquiry archive unavailable');
   return true;
 }
@@ -61,6 +64,8 @@ export function validateEnquiry(body) {
     email: body.email.trim(),
     subject: body.subject.trim(),
     message: body.message?.trim() ?? '',
+    sourcePage: QUOTE_SOURCES.has(body.sourcePage) ? body.sourcePage : '/contact/',
+    submissionId: typeof body.submissionId === 'string' && SUBMISSION_ID.test(body.submissionId) ? body.submissionId : null,
   };
   if (
     !data.name || data.name.length > 100 ||
@@ -74,7 +79,7 @@ export function validateEnquiry(body) {
 }
 
 export function createHandler(
-  send = async payload => new Resend(process.env.RESEND_API_KEY).emails.send(payload),
+  send = async (payload, options) => new Resend(process.env.RESEND_API_KEY).emails.send(payload, options),
   store = storeEnquiry,
   rateLimiter = getRateLimiter,
 ) {
@@ -121,19 +126,21 @@ export function createHandler(
     }
 
     try {
+      const source = data.sourcePage === '/contact/' ? '' : `\nService page: https://oddwebs.com${data.sourcePage}`;
+      const options = data.submissionId ? { idempotencyKey: `oddwebs-contact/${data.submissionId}` } : undefined;
       const result = await send({
         from: process.env.RESEND_FROM_EMAIL,
         to: process.env.ODD_CONTACT_EMAIL || 'goutamdhanani@gmail.com',
         replyTo: data.email,
         subject: `Oddwebs enquiry: ${data.subject}`,
-        text: `Name: ${data.name}\nEmail: ${data.email}\nTopic: ${data.subject}${data.message ? `\n\nNotes:\n${data.message}` : ''}`,
-      });
+        text: `Name: ${data.name}\nEmail: ${data.email}\nTopic: ${data.subject}${source}${data.message ? `\n\nNotes:\n${data.message}` : ''}`,
+      }, options);
       if (result?.error || !result?.data?.id) {
         console.warn('Resend did not accept the contact email.', result?.error?.statusCode ?? 'no ID');
         return res.status(502).json({ success: false, error: 'Delivery could not be confirmed.' });
       }
       // Email acceptance is authoritative. An optional CRM failure must not invite duplicate sends.
-      try { await store(data); }
+      try { await store(data, result.data.id); }
       catch { console.warn('Contact email accepted; lead archive unavailable.'); }
       return res.status(200).json({ success: true });
     } catch {

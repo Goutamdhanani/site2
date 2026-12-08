@@ -1,6 +1,33 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:page(about|accessibility|contact|privacy|products|research|services|terms|work)",
+      "destination": "/:page/",
+      "permanent": true
+    },
+    {
+      "source": "/:page(about|accessibility|contact|privacy|products|research|services|terms|work)/index.html",
+      "destination": "/:page/",
+      "permanent": true
+    },
+    {
+      "source": "/:section(guides|products|research|services|work)/:page([a-z0-9-]+)",
+      "destination": "/:section/:page/",
+      "permanent": true
+    },
+    {
+      "source": "/:section(guides|products|research|services|work)/:page([a-z0-9-]+)/index.html",
+      "destination": "/:section/:page/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

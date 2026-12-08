@@ -1,3 +1,5 @@
+import { kesari } from './content.mjs';
+
 export const websiteRoutes = {
   smallBusiness: '/services/small-business-web-design/',
   contractors: '/services/contractor-web-design/',
@@ -30,7 +32,7 @@ export const developmentPages = [
       </ul>
 
       <h2>See how a live site handles a real workflow</h2>
-      <p>We built <a href="https://thekesari.com/">Kesari, a live event and ticketing website</a>. Its pages give visitors ways to browse shows, check event details, and reach booking. Explore more <a href="/work/">website and interface examples</a> for different ways to structure content and navigation.</p>
+      <p>We built <a href="${kesari.route}">Kesari’s live event and ticketing website</a>. See how its featured shows, studio lineup, and event details guide visitors toward booking.</p>
 
       <h2>Plan your web development quote</h2>
       <p>Share your current URL if you have one, the audiences you serve, the content you want staff to maintain, and the integrations the site needs. Before development starts, we agree on review dates, who will manage hosting and domain access, and a written quote in USD.</p>
@@ -131,7 +133,7 @@ export const websitePages = [
       <p>If you have an existing site, share the pages that still bring enquiries or appear in search. We can plan which URLs should stay, which pages need redirects, and how to check calls, forms, and booking links after the switch. Share access requirements early so hosting, domain, and editing responsibilities can go into the quote.</p>
 
       <h2>Work directly with the studio</h2>
-      <p>We agree on a review schedule, share written project updates, and provide a written quote in USD. For examples, explore <a href="/work/">our interactive website demos</a> or <a href="https://thekesari.com/">Kesari, a live events and ticketing website we built</a>.</p>
+      <p>We agree on a review schedule, share written project updates, and provide a written quote in USD. For examples, explore <a href="/work/">our selected work</a> or read <a href="${kesari.route}">how we built Kesari’s event and ticketing website</a>.</p>
       <p>Comparing proposals? Use our <a href="${websiteRoutes.cost}">small business website cost guide</a> to check what each quote includes.</p>`,
   },
   {
