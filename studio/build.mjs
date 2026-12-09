@@ -11,8 +11,12 @@ const publishedGuides = [websitePages.find(({route}) => route === websiteRoutes.
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const out = path.join(root, 'dist');
-const styleSource = path.join(root, 'studio/style.css');
-const styleVersion = createHash('sha256').update(await readFile(styleSource)).digest('hex').slice(0, 12);
+const [detailStyles, studioStyles] = await Promise.all([
+ readFile(path.join(root, 'studio/details.css'), 'utf8'),
+ readFile(path.join(root, 'studio/style.css'), 'utf8'),
+]);
+const stylesheet = `${detailStyles}\n${studioStyles}`.replaceAll('\r\n', '\n');
+const styleVersion = createHash('sha256').update(stylesheet).digest('hex').slice(0, 12);
 const searchVerification = [
  "<meta name=\"google-site-verification\" content=\"r1-gpy_bDsp9kM8BaYbUUjhlTJ52_UiknnYtLj4euhc\">",
  '<meta name="msvalidate.01" content="55F20EBA68DC31FCE18510166B4824B5">',
@@ -223,7 +227,7 @@ page(kesari.route, 'Kesari Event Website Case Study', kesari.description, `
 await cp(path.join(root,'public'),out,{recursive:true});
 await mkdir(path.join(out,'studio'),{recursive:true});
 for (const [route, html] of pages) { const dir=path.join(out,route); await mkdir(dir,{recursive:true}); await writeFile(path.join(dir,'index.html'),html); }
-await cp(styleSource,path.join(out,'studio/style.css'));
+await writeFile(path.join(out,'studio/style.css'), stylesheet);
 await cp(path.join(root,'studio/details.css'),path.join(out,'studio/details.css'));
 await cp(path.join(root,'studio/site.js'),path.join(out,'studio/site.js'));
 await cp(path.join(root,'assets'),path.join(out,'studio'),{recursive:true});
