@@ -306,3 +306,25 @@ body:has(.kesari-hero) { background: var(--paper); }
 .guide-decisions dt { font-weight: 600; color: #263449; }
 .guide-decisions dd { margin: 5px 0 0; color: #4f5d70; }
 @media (max-width: 700px) { .planning-guides article { grid-template-columns: minmax(0, 1fr); } }
+
+.page-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 12px;
+  padding: 0;
+  margin: 0 0 13px;
+  list-style: none;
+  color: #526176;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.page-breadcrumb a { text-decoration: underline; text-underline-offset: .16em; }
+.page-breadcrumb li + li::before {
+  content: '';
+  display: inline-block;
+  height: 9px;
+  margin-right: 12px;
+  border-left: 1px solid #9ca8b9;
+  transform: rotate(24deg);
+}

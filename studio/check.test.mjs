@@ -161,6 +161,15 @@ test('all public HTML pages have complete metadata, local assets and working int
     assert.ok(contact.includes(`<option>${subject}</option>`), `${slug}: missing contact subject`);
     assert.ok(service.includes('Projects start at $199 USD.'), `${slug}: missing starting price`);
     assert.ok(service.includes('We quote each project separately based on its scope.'), `${slug}: missing quote policy`);
+    assert.ok(service.includes('<nav class="page-breadcrumb" aria-label="Breadcrumb">'));
+    const graph = JSON.parse(service.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
+    const breadcrumb = graph.find(node => node['@type'] === 'BreadcrumbList');
+    assert.deepEqual(breadcrumb.itemListElement.map(item => item.item), [
+      'https://oddwebs.com/services/', `https://oddwebs.com/services/${slug}/`,
+    ]);
+    const serviceNode = graph.find(node => node['@type'] === 'Service');
+    assert.equal(serviceNode.name, subject);
+    assert.deepEqual(serviceNode.areaServed.map(market => market.name), ['United States', 'Canada']);
   }
   for (const file of files) {
     const html = await readFile(path.join(root, file), 'utf8');

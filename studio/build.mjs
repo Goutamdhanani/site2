@@ -29,21 +29,52 @@ const status = (text, live=false) => `<span class="status ${live ? 'live' : ''}"
 
 function nav(active) { return `<a class="skip" href="#main">Skip to content</a><header class="header"><a href="/" class="brand" aria-label="Oddwebs home">${mark}<span>oddwebs<span class="brand-period">.</span></span></a><nav class="desktop-nav" aria-label="Main navigation">${[['/products/','Products'],['/work/','Work'],['/services/','Services'],['/research/','Research'],['/about/','Studio']].map(([u,t])=>`<a href="${u}" ${active === t ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav><a class="header-cta" href="/contact/">Let’s talk ${arrow}</a><button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation"><span></span><span></span></button><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>${[['/products/','Products'],['/work/','Work'],['/services/','Services'],['/research/','Research'],['/about/','Studio'],['/contact/','Let’s talk']].map(([u,t])=>`<a href="${u}">${t}${arrow}</a>`).join('')}</nav></header>`; }
 function footer() { return `<section class="closing wrap"><div>${tag('HAVE SOMETHING IN MIND?')}<h2>Let’s make it<br><em>something great.</em></h2></div>${link('/contact/', 'Start a conversation', 'button light')}</section><footer class="footer wrap"><div class="footer-top"><a class="brand" href="/">${mark}<span>oddwebs.</span></a><p>Independent thinking.<br>Considered software.</p><div><span class="eyebrow">PROJECT ENQUIRIES</span><a href="mailto:${company.email}">${company.email}</a></div></div><div class="footer-bottom"><span>© 2026 Oddwebs · Founded by Goutam Kumar</span><nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/accessibility/">Accessibility</a><a href="/contact/">Contact</a></nav><span class="local-note"><i></i> Built with intention</span></div></footer>`; }
-function shell(title, description, content, route='/', active='') {
+function shell(title, description, content, route='/', active='', breadcrumbs=[]) {
  const organizationId = `${company.url}/#organization`;
  const websiteId = `${company.url}/#website`;
+ const pageUrl = `${company.url}${route}`;
+ const areaServed = company.markets.map(name => ({'@type':'Country',name}));
+ const webpage = {'@type':'WebPage','@id':`${pageUrl}#webpage`,url:pageUrl,name:title,description,isPartOf:{'@id':websiteId}};
  const schema = {
   '@context':'https://schema.org',
   '@graph':[
-   {'@type':'Organization','@id':organizationId,name:company.name,url:company.url,email:company.email,description:company.description,logo:`${company.url}/logo-512.png`,sameAs:['https://clutch.co/profile/oddwebs'],founder:{'@type':'Person',name:company.founder},areaServed:company.markets.map(name => ({'@type':'Country',name}))},
+   {'@type':'Organization','@id':organizationId,name:company.name,url:company.url,email:company.email,description:company.description,logo:`${company.url}/logo-512.png`,sameAs:['https://clutch.co/profile/oddwebs'],founder:{'@type':'Person',name:company.founder},areaServed},
    {'@type':'WebSite','@id':websiteId,name:company.name,url:company.url,publisher:{'@id':organizationId}},
-   {'@type':'WebPage','@id':`${company.url}${route}#webpage`,url:`${company.url}${route}`,name:title,description,isPartOf:{'@id':websiteId}}
+   webpage
   ]
  };
+ if (breadcrumbs.length) {
+  const breadcrumbId = `${pageUrl}#breadcrumbs`;
+  webpage.breadcrumb = {'@id':breadcrumbId};
+  schema['@graph'].push({
+   '@type':'BreadcrumbList','@id':breadcrumbId,
+   itemListElement: breadcrumbs.map(({href,name}, index) => ({
+    '@type':'ListItem',position:index+1,name,item:`${company.url}${href}`,
+   })),
+  });
+ }
+ const developmentService = developmentPages.find(page => page.route === route);
+ if (developmentService) {
+  const serviceId = `${pageUrl}#service`;
+  webpage.mainEntity = {'@id':serviceId};
+  schema['@graph'].push({
+   '@type':'Service','@id':serviceId,url:pageUrl,name:developmentService.quoteSubject,
+   description,provider:{'@id':organizationId},areaServed,
+  });
+ }
  const jsonLd = JSON.stringify(schema).replaceAll('<','\\u003c');
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${route === '/' ? searchVerification : ''}<title>${esc(title)} — Oddwebs</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#0c0e0c"><link rel="canonical" href="${company.url}${route}"><link rel="icon" href="/logo.png" type="image/png"><link rel="alternate" type="application/json" href="/site-data.json" title="Oddwebs public site data"><link rel="alternate" type="text/plain" href="/llms.txt" title="Oddwebs AI-readable site index"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)} — Oddwebs"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${company.url}${route}"><meta property="og:image" content="${company.url}/studio/social.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preload" href="/studio/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/studio/style.css?v=${styleVersion}"><script type="application/ld+json">${jsonLd}</script><script src="/studio/site.js" defer></script></head><body>${frameHeader()}<main id="main" tabindex="-1">${content}</main>${frameFooter()}</body></html>`;
 }
-function intro(eyebrow, title, copy) { return `<section class="page-intro wrap">${tag(eyebrow)}<h1>${title}</h1><p>${copy}</p></section>`; }
+function planningTrail(route, name) {
+ const parent = route.startsWith('/guides/') ? {href:'/guides/',name:'Website guides'} : {href:'/services/',name:'Services'};
+ return [parent,{href:route,name}];
+}
+function intro(eyebrow, title, copy, breadcrumbs=[]) {
+ const prelude = breadcrumbs.length
+  ? `<nav class="page-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="${breadcrumbs[0].href}">${esc(breadcrumbs[0].name)}</a></li><li aria-current="page">${esc(breadcrumbs[1].name)}</li></ol></nav>`
+  : tag(eyebrow);
+ return `<section class="page-intro wrap">${prelude}<h1>${title}</h1><p>${copy}</p></section>`;
+}
 function sectionHead(number, eyebrow, title, action='') { return `<div class="section-head"><div><span class="section-number">${number} /</span>${tag(eyebrow)}<h2>${title}</h2></div>${action}</div>`; }
 function productArt(id) {
  if (id==='odd-ecosys') return `<div class="product-art ecosystem-art" aria-hidden="true"><div class="art-line"></div><span class="art-node">◎</span><span class="art-node central">↗</span><span class="art-node">✧</span><div class="art-labels"><span>RESEARCH</span><span>REVIEW</span><span>CONNECT</span></div></div>`;
@@ -57,8 +88,8 @@ function verdict() { return `<section class="verdict-panel"><div class="verdict-
 
 const pages = new Map();
 const pageIndex = new Map();
-function page(route,title,description,content,active='') {
- pages.set(route,shell(title,description,content,route,active));
+function page(route,title,description,content,active='',breadcrumbs=[]) {
+ pages.set(route,shell(title,description,content,route,active,breadcrumbs));
  pageIndex.set(route,{path:route,title,description,url:`${company.url}${route}`});
 }
 
@@ -98,9 +129,10 @@ ${pricingSection()}
 for (const {route,title,description,label,heading,lead,quoteSubject,body} of servicePages) {
  const contactHref = quoteSubject ? `/contact/?subject=${encodeURIComponent(quoteSubject)}` : websiteQuote;
  const quoteHref = `${contactHref}&source=${encodeURIComponent(route)}`;
- page(route,title,description,`${intro(label,heading,lead)}
+ const breadcrumbs = planningTrail(route,quoteSubject || title);
+ page(route,title,description,`${intro(label,heading,lead,breadcrumbs)}
  ${pricingSection(quoteHref)}
- <article class="wrap reading website-reading">${body}</article>`,'Services');
+ <article class="wrap reading website-reading">${body}</article>`,'Services',breadcrumbs);
 }
 
 page('/guides/','Website Planning Guides','Plan your website with Oddwebs’ project brief template, redesign checklist, and small business pricing guide.',`
@@ -110,10 +142,11 @@ ${intro('ODDWEBS GUIDES','Plan your <em>website.</em>','Write a project brief, c
 </section>`,'Services');
 
 for (const {route,title,description,heading,lead,body} of buyingGuides) {
+ const breadcrumbs = planningTrail(route,title);
  page(route,title,description,`
- ${intro('WEBSITE PLANNING',heading,lead)}
+ ${intro('WEBSITE PLANNING',heading,lead,breadcrumbs)}
  <article class="wrap reading website-reading">${body}<p>${link('/guides/', 'All website planning guides')}</p></article>
- ${pricingSection(`${websiteQuote}&source=${encodeURIComponent(route)}`)}`,'Services');
+ ${pricingSection(`${websiteQuote}&source=${encodeURIComponent(route)}`)}`,'Services',breadcrumbs);
 }
 
 page('/research/','Research & engineering','Explore Verdict, evidence-led AI workflows, and the research direction behind Oddwebs products.',`${intro('THE ODDWEBS LAB','Curiosity,<br><em>with a method.</em>','We explore how software and AI systems can become more useful, more inspectable, and more honest about what they know.')}<section class="wrap">${verdict()}</section><section class="section wrap research-list">${[['01','ENGINEERING DIRECTION','Where Claude fits in our products','A specific integration plan for drafting, evaluation, and human review.','/research/claude/'],['02','RESEARCH NOTE','Why “unknown” is a useful answer','Preserving uncertainty in verification and operational interfaces.','/research/unknown/']].map(([n,k,t,d,u])=>`<a href="${u}" class="research-row"><span>${n}</span><div>${tag(k)}<h2>${t}</h2><p>${d}</p></div>${arrow}</a>`).join('')}</section>`,'Research');
