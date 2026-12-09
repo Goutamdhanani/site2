@@ -48,8 +48,13 @@ if(canvas&&!reduced.matches){
  function addPoint(x,y,auto=false){points.push({x,y,age:0,auto,seed:Math.random()*Math.PI*2});if(points.length>130)points.shift();}
  canvas.parentElement.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=canvas.getBoundingClientRect();activePointer=performance.now();addPoint(e.clientX-r.left,e.clientY-r.top);},{passive:true});
  canvas.parentElement.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();activePointer=performance.now();addPoint(e.clientX-r.left,e.clientY-r.top);},{passive:true});
- function draw(t){frame=0;if(!visible||document.hidden||reduced.matches)return;const dt=Math.min(32,t-(last||t));last=t;ctx.clearRect(0,0,w,h);
-  if(t-activePointer>2500){const u=t*.0006;addPoint(w*(.53+.13*Math.sin(u)),h*(.47+.30*Math.cos(u*.79)),true);}
+ function draw(t){
+  frame=0;
+  if(!visible||document.hidden||reduced.matches)return;
+  const ambient=t-activePointer>2500;
+  if(!ambient&&!points.length){frame=requestAnimationFrame(draw);return;}
+  const dt=Math.min(32,t-(last||t));last=t;ctx.clearRect(0,0,w,h);
+  if(ambient){const u=t*.0006;addPoint(w*(.53+.13*Math.sin(u)),h*(.47+.30*Math.cos(u*.79)),true);}
   points=points.filter(p=>p.age<2400);points.forEach(p=>{p.age+=dt;p.x+=Math.sin(p.seed+p.age*.002)*dt*.008;p.y-=dt*.007;});
   for(let layer=3;layer>=0;layer--){ctx.lineWidth=layer===0?1.1:layer*5;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowBlur=layer*8;ctx.shadowColor='#789ed5';
    for(let i=2;i<points.length;i++){const a=points[i-2],b=points[i-1],c=points[i];if(Math.hypot(c.x-b.x,c.y-b.y)>120)continue;const opacity=Math.max(0,1-b.age/2400)*(b.auto?.045:.48)/(layer+1);ctx.strokeStyle=`rgba(154,189,230,${opacity})`;ctx.beginPath();ctx.moveTo((a.x+b.x)/2,(a.y+b.y)/2);ctx.quadraticCurveTo(b.x,b.y,(b.x+c.x)/2,(b.y+c.y)/2);ctx.stroke();}
