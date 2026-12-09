@@ -305,6 +305,7 @@ body:has(.kesari-hero) { background: var(--paper); }
 .guide-decisions > div { padding: 12px 0; border-top: 1px solid #bec8d6; }
 .guide-decisions dt { font-weight: 600; color: #263449; }
 .guide-decisions dd { margin: 5px 0 0; color: #4f5d70; }
+.website-reading .guide-byline { color: #526176; font-size: 13px; }
 @media (max-width: 700px) { .planning-guides article { grid-template-columns: minmax(0, 1fr); } }
 
 .page-breadcrumb ol {

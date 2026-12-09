@@ -62,6 +62,16 @@ function shell(title, description, content, route='/', active='', breadcrumbs=[]
    description,provider:{'@id':organizationId},areaServed,
   });
  }
+ const publishedGuide = buyingGuides.find(guide => guide.route === route);
+ if (publishedGuide) {
+  const articleId = `${pageUrl}#article`;
+  webpage.mainEntity = {'@id':articleId};
+  schema['@graph'].push({
+   '@type':'Article','@id':articleId,headline:title,description,
+   datePublished:publishedGuide.publishedOn,author:{'@id':organizationId},
+   publisher:{'@id':organizationId},mainEntityOfPage:{'@id':webpage['@id']},
+  });
+ }
  const jsonLd = JSON.stringify(schema).replaceAll('<','\\u003c');
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${route === '/' ? searchVerification : ''}<title>${esc(title)} — Oddwebs</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#0c0e0c"><link rel="canonical" href="${company.url}${route}"><link rel="icon" href="/logo.png" type="image/png"><link rel="alternate" type="application/json" href="/site-data.json" title="Oddwebs public site data"><link rel="alternate" type="text/plain" href="/llms.txt" title="Oddwebs AI-readable site index"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)} — Oddwebs"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${company.url}${route}"><meta property="og:image" content="${company.url}/studio/social.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preload" href="/studio/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/studio/style.css?v=${styleVersion}"><script type="application/ld+json">${jsonLd}</script><script src="/studio/site.js" defer></script></head><body>${frameHeader()}<main id="main" tabindex="-1">${content}</main>${frameFooter()}</body></html>`;
 }
@@ -144,11 +154,15 @@ ${intro('ODDWEBS GUIDES','Plan your <em>project.</em>','Use these briefs and che
   ${publishedGuides.map(guide => `<article><h2>${link(guide.route,guide.title)}</h2><p>${guide.description}</p></article>`).join('')}
 </section>`,'Services');
 
-for (const {route,title,description,heading,lead,body,quoteSubject} of buyingGuides) {
+for (const {route,title,description,heading,lead,body,quoteSubject,publishedOn} of buyingGuides) {
  const breadcrumbs = planningTrail(route,title);
+ const publishedDate = new Date(publishedOn).toLocaleDateString('en-US', {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
  page(route,title,description,`
  ${intro('PROJECT PLANNING',heading,lead,breadcrumbs)}
- <article class="wrap reading website-reading">${body}<p>${link('/guides/', 'All project planning guides')}</p></article>
+ <article class="wrap reading website-reading">
+   <p class="guide-byline">By ${company.name} <span aria-hidden="true">·</span> <time datetime="${publishedOn}">${publishedDate}</time></p>
+   ${body}<p>${link('/guides/', 'All project planning guides')}</p>
+ </article>
  ${pricingSection(attributedQuoteHref(route,quoteSubject))}`,'Services',breadcrumbs);
 }
 

@@ -19,6 +19,7 @@ export const websiteQuote = `/contact/?subject=${encodeURIComponent('Websites & 
 export const buyingGuides = [
   {
     route: websiteRoutes.redesignChecklist,
+    publishedOn: '2026-12-09',
     title: 'Website Redesign Checklist',
     description: 'A practical checklist for redesigning a business website. List existing pages, map changed URLs, and test enquiries and search access before launch.',
     heading: 'Website redesign <em>checklist.</em>',
@@ -48,6 +49,7 @@ export const buyingGuides = [
   },
   {
     route: websiteRoutes.projectBrief,
+    publishedOn: '2026-12-09',
     title: 'Website Project Brief Template',
     description: 'Copy a website project brief that covers your audience, pages, integrations, content, account access and launch checks. Use it to compare project quotes.',
     heading: 'Website project <em>brief template.</em>',
@@ -75,6 +77,7 @@ Ideas we can release later:</pre>
   },
   {
     route: websiteRoutes.storeChecklist,
+    publishedOn: '2026-12-09',
     title: 'Ecommerce Launch Checklist',
     description: 'Test a complete online store order before launch, including products, checkout, shipping, order emails, fulfilment and refunds.',
     heading: 'Ecommerce launch <em>checklist.</em>',
@@ -95,6 +98,7 @@ Ideas we can release later:</pre>
   },
   {
     route: websiteRoutes.softwareBrief,
+    publishedOn: '2026-12-09',
     title: 'Custom Software Project Brief',
     description: 'Scope a custom software project with a workflow brief covering people, permissions, data, integrations, exceptions and acceptance tests.',
     heading: 'Custom software <em>project brief.</em>',

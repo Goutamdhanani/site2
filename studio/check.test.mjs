@@ -147,6 +147,12 @@ test('all public HTML pages have complete metadata, local assets and working int
   const guides = await readFile(path.join(root, 'guides', 'index.html'), 'utf8');
   for (const slug of ['small-business-website-cost', 'website-redesign-checklist', 'website-project-brief-template', 'ecommerce-launch-checklist', 'custom-software-project-brief']) {
     assert.ok(guides.includes(`href="/guides/${slug}/"`), `${slug}: missing from guide directory`);
+    if (slug === 'small-business-website-cost') continue;
+    const guidePage = await readFile(path.join(root, 'guides', slug, 'index.html'), 'utf8');
+    const graph = JSON.parse(guidePage.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
+    const article = graph.find(node => node['@type'] === 'Article');
+    assert.equal(article.author['@id'], 'https://oddwebs.com/#organization');
+    assert.ok(guidePage.includes(`<time datetime="${article.datePublished}">`), `${slug}: article publication date is not visible`);
   }
   for (const [slug, subject] of [
     ['web-development', 'Web development'],
