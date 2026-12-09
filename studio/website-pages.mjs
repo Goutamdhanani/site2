@@ -3,6 +3,8 @@ import { kesari } from './content.mjs';
 export const websiteRoutes = {
   smallBusiness: '/services/small-business-web-design/',
   contractors: '/services/contractor-web-design/',
+  redesign: '/services/website-redesign/',
+  restaurants: '/services/restaurant-website-design/',
   cost: '/guides/small-business-website-cost/',
   redesignChecklist: '/guides/website-redesign-checklist/',
   projectBrief: '/guides/website-project-brief-template/',
@@ -46,7 +48,7 @@ export const buyingGuides = [
       </ul>
       <h2>4. Check again after launch</h2>
       <p>Record the launch date. In Search Console, inspect your important URLs and compare similar periods for the same pages and country. Check booking and lead delivery separately from search traffic. If something drops, verify measurement and the affected URLs before changing the rest of the site.</p>
-      <p>Oddwebs applies these checks to its own site. The old address <code>/services/index.html</code> now redirects directly to <a href="/services/">the current services hub</a>. To plan the rest of the redesign, use the <a href="${websiteRoutes.projectBrief}">website project brief template</a>.</p>`,
+      <p>Oddwebs applies these checks to its own site. The old address <code>/services/index.html</code> now redirects directly to <a href="/services/">the current services hub</a>. To plan the rest of the redesign, use the <a href="${websiteRoutes.projectBrief}">website project brief template</a> or see our <a href="${websiteRoutes.redesign}">website redesign services</a>.</p>`,
   },
   {
     route: websiteRoutes.projectBrief,
@@ -181,7 +183,7 @@ export const developmentPages = [
 
       <h2>Plan your web development quote</h2>
       <p>Share your current URL if you have one, the audiences you serve, the content you want staff to maintain, and the integrations the site needs. Before development starts, we agree on review dates, who will manage hosting and domain access, and a written quote in USD.</p>
-      <p>Use the <a href="${websiteRoutes.projectBrief}">website project brief template</a> to outline a new build. For an existing site, review the <a href="${websiteRoutes.redesignChecklist}">website redesign checklist</a> before launch.</p>
+      <p>Use the <a href="${websiteRoutes.projectBrief}">website project brief template</a> to outline a new build. For an existing site, see our <a href="${websiteRoutes.redesign}">website redesign service</a> or review the <a href="${websiteRoutes.redesignChecklist}">launch checklist</a>.</p>
       <p>For a store, explore <a href="${websiteRoutes.ecommerce}">ecommerce website development</a>. For a business workflow with accounts and data, see <a href="${websiteRoutes.software}">custom software development</a>.</p>`,
   },
   {
@@ -263,6 +265,49 @@ export const developmentPages = [
 ];
 
 export const websitePages = [
+  {
+    route: websiteRoutes.restaurants,
+    title: 'Restaurant Website Design for the US & Canada',
+    description: 'Restaurant and venue website design for US and Canadian businesses. Plan mobile menus, hours, location details, reservations, and private events.',
+    label: 'RESTAURANTS & VENUES',
+    heading: 'Restaurant website <em>design.</em>',
+    lead: 'Oddwebs designs websites for restaurants and venues in the US and Canada. Give guests a clear way to check your menu and hours, find the right location, and make a reservation on their phone.',
+    quoteSubject: 'Restaurant website design',
+    body: `
+      <h2>Help guests make a plan</h2>
+      <p>Put the menu, hours, address and booking action where a hungry guest can find them quickly. If a location serves different menus at lunch and dinner, name each menu and make it easy to update. For more than one venue, show location-specific details and send the guest to the right booking page.</p>
+      <dl class="guide-decisions">
+        <div><dt>Menu and hours</dt><dd>Choose who maintains prices, menus and holiday hours. Use readable menu text guests can view on a phone.</dd></div>
+        <div><dt>Reservations and ordering</dt><dd>Decide whether guests will reserve a table, order from an existing provider, or call the restaurant. We plan the website link and test that it opens the correct location.</dd></div>
+        <div><dt>Private events</dt><dd>Give event organizers a place to see the space, check what the venue handles and ask about a date.</dd></div>
+      </dl>
+      <h2>See how the pieces fit</h2>
+      <p><a href="/#project-qitchen">Qitchen</a> is our restaurant interface demo, with sample menus and a reservation interface. <a href="${kesari.route}">Kesari</a> is a live venue project that organizes featured shows, dates, and ticket booking. The two examples demonstrate different ways visitors decide where to go and what to book.</p>
+      <h2>What to send for a quote</h2>
+      <p>Send your location or locations, a current menu, the booking or ordering tools you use, and a few recent photos you can publish. Tell us what staff need to edit and which guest action matters most. If you're replacing an existing site, include the current URL and see our <a href="${websiteRoutes.redesign}">website redesign service</a>.</p>`,
+  },
+  {
+    route: websiteRoutes.redesign,
+    title: 'Website Redesign Services for the US & Canada',
+    description: 'Redesign an existing website with Oddwebs. Plan content updates, URL redirects, mobile usability, enquiry forms, and a tested launch for your US or Canadian business.',
+    label: 'WEBSITE REDESIGN',
+    heading: 'Website redesign <em>services.</em>',
+    lead: 'For US and Canadian teams with a site that’s hard to use or update. Oddwebs plans the redesign around the pages customers use, the changes your staff need to make, and the actions that bring in business.',
+    quoteSubject: 'Website redesign',
+    body: `
+      <h2>Decide what to keep before drawing the new site</h2>
+      <p>We review the existing site with you and identify where visitors get stuck, which pages still support sales or enquiries, and what the team struggles to edit. We agree on the first release and which copy, photos, and integrations it needs.</p>
+      <h2>Plan the cutover</h2>
+      <ul>
+        <li><strong>Pages and addresses.</strong> Keep useful URLs and plan permanent redirects to a relevant replacement when a URL moves.</li>
+        <li><strong>Content and ownership.</strong> Agree what gets rewritten, what moves over, and who will own the domain, hosting, and editing accounts.</li>
+        <li><strong>Customer journeys.</strong> Test the mobile path to a call, enquiry, booking, or checkout. Confirm that requests reach the person who follows up.</li>
+      </ul>
+      <h2>See one of the checks on this site</h2>
+      <p>When we redesigned Oddwebs, we kept the address of the <a href="/services/">services hub</a> as the canonical page and redirected its old <code>/services/index.html</code> variant to it. That is the kind of check you can repeat with a bookmark before signing off on a launch.</p>
+      <h2>Get a quote for your redesign</h2>
+      <p>Share your current address, the pages or tools you need to keep, and an example of what gets in a customer’s way. We’ll scope the first release and provide a written quote in USD. Use the <a href="${websiteRoutes.redesignChecklist}">redesign checklist</a> to prepare for the conversation.</p>`,
+  },
   {
     route: websiteRoutes.smallBusiness,
     title: 'Small Business Web Design for the US & Canada',

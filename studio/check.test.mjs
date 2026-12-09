@@ -138,7 +138,7 @@ test('contact reports only provider-confirmed acceptance; no external email is s
 test('all public HTML pages have complete metadata, local assets and working internal links', async () => {
   const files = (await readdir(root, { recursive: true }))
     .filter(file => file.endsWith('.html') && !file.startsWith(`legacy${path.sep}`) && file !== '404.html');
-  assert.equal(files.length, 30);
+  assert.equal(files.length, 32);
   const home = await readFile(path.join(root, 'index.html'), 'utf8');
   const contact = await readFile(path.join(root, 'contact', 'index.html'), 'utf8');
   const services = await readFile(path.join(root, 'services', 'index.html'), 'utf8');
@@ -154,14 +154,16 @@ test('all public HTML pages have complete metadata, local assets and working int
     assert.equal(article.author['@id'], 'https://oddwebs.com/#organization');
     assert.ok(guidePage.includes(`<time datetime="${article.datePublished}">`), `${slug}: article publication date is not visible`);
   }
-  for (const [slug, subject] of [
-    ['web-development', 'Web development'],
-    ['ecommerce-development', 'Ecommerce development'],
-    ['mobile-app-development', 'Mobile app development'],
-    ['custom-software-development', 'Custom software development'],
+  for (const [slug, subject, linkFromHome] of [
+    ['web-development', 'Web development', true],
+    ['ecommerce-development', 'Ecommerce development', true],
+    ['mobile-app-development', 'Mobile app development', true],
+    ['custom-software-development', 'Custom software development', true],
+    ['restaurant-website-design', 'Restaurant website design', false],
+    ['website-redesign', 'Website redesign', false],
   ]) {
     const service = await readFile(path.join(root, 'services', slug, 'index.html'), 'utf8');
-    assert.ok(home.includes(`href="/services/${slug}/"`), `${slug}: missing homepage link`);
+    if (linkFromHome) assert.ok(home.includes(`href="/services/${slug}/"`), `${slug}: missing homepage link`);
     assert.ok(services.includes(`/services/${slug}/`), `${slug}: missing service hub link`);
     assert.ok(service.includes(`/contact/?subject=${encodeURIComponent(subject)}&amp;source=${encodeURIComponent(`/services/${slug}/`)}`), `${slug}: missing quote link or attribution`);
     assert.ok(contact.includes(`<option>${subject}</option>`), `${slug}: missing contact subject`);
@@ -215,7 +217,7 @@ test('AI discovery files expose structured public data without private work reco
   assert.equal(siteData.products.find(product => product.name === 'Oddbroadcast').stage, 'In development');
   assert.equal(siteData.publicWork.length, 5);
   assert.equal(siteData.caseStudies[0].page, 'https://oddwebs.com/work/kesari/');
-  assert.equal(siteData.pages.length, 30);
+  assert.equal(siteData.pages.length, 32);
   const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]).sort(),
     siteData.pages.map(page => page.url).sort());
