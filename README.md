@@ -1,16 +1,27 @@
-# React + Vite
+# Oddwebs Studio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[Oddwebs](https://oddwebs.com/) is an independent, founder-led studio. We design and build websites, online stores, mobile apps, and custom software for clients in the US and Canada.
 
-Currently, two official plugins are available:
+## Work and project guides
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [Selected Work](https://oddwebs.com/work/) includes real client work and clearly labeled interface demos.
+- [Kesari case study](https://oddwebs.com/work/kesari/) shows how an event website connects discovery, show details, and ticket booking.
+- [Project guides](https://oddwebs.com/guides/) cover project scoping, website redesign, store testing, and preparing a mobile or custom software project for a quote.
+- [Services and project pricing](https://oddwebs.com/services/) explain the kinds of projects Oddwebs takes on. Projects start at $199 USD. We quote each project separately based on its scope.
 
-## React Compiler
+## Build the site
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Use Node.js 22.12 or later and npm.
 
-## Expanding the ESLint configuration
+```sh
+npm ci
+npm run build
+npm run check
+npm run preview
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The preview runs at [localhost:4173](http://localhost:4173/). The build generates static public pages from `studio/` and compiles the existing React application to `dist/legacy/`. See the [studio deployment notes](STUDIO-README.md) for the contact endpoint and hosting setup.
+
+## Public discovery
+
+The same build writes the [XML sitemap](https://oddwebs.com/sitemap.xml), [public site data](https://oddwebs.com/site-data.json), and [AI-readable site index](https://oddwebs.com/llms.txt). The build checks verify that the sitemap and public data agree and that internal links resolve.

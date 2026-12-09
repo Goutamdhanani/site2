@@ -8,6 +8,7 @@ export const websiteRoutes = {
   projectBrief: '/guides/website-project-brief-template/',
   storeChecklist: '/guides/ecommerce-launch-checklist/',
   softwareBrief: '/guides/custom-software-project-brief/',
+  mobileBrief: '/guides/mobile-app-project-brief/',
   webDevelopment: '/services/web-development/',
   ecommerce: '/services/ecommerce-development/',
   mobile: '/services/mobile-app-development/',
@@ -123,6 +124,37 @@ One test that proves the workflow is ready:</pre>
       <p>List the accounts or integrations the team already owns. Decide what data will move, how the team will verify the migration, and who will make changes after launch. An integration, data migration and ongoing support can each affect the written scope.</p>
       <p>Use the brief to discuss a <a href="${websiteRoutes.software}">custom software build</a>. If staff need to complete the main task from a phone, include their device and working conditions in the <a href="${websiteRoutes.mobile}">mobile app scope</a>.</p>`,
   },
+  {
+    route: websiteRoutes.mobileBrief,
+    publishedOn: '2026-12-09',
+    title: 'Mobile App Project Brief and MVP Checklist',
+    description: 'Scope a first mobile app release with a copyable brief for devices, permissions, connectivity, test users, and handoff.',
+    heading: 'Mobile app <em>project brief.</em>',
+    lead: 'Define one complete job for the first release. Then test that job on a real phone, including what happens when permissions are denied or the connection drops.',
+    quoteSubject: 'Mobile app development',
+    body: `
+      <h2>Start with the task people will do on a phone</h2>
+      <p>Choose one group of users, what brings them to the app, and what they need to finish. For example, a field technician might photograph a completed job and submit it for review. That flow defines the screens and raises questions about camera access, drafts and uploads in a weak signal area.</p>
+      <dl class="guide-decisions">
+        <div><dt>Permission denied</dt><dd>Say what the user can still do, such as typing notes or attaching an existing photo. Test how the app explains the limitation.</dd></div>
+        <div><dt>Connection lost during the job</dt><dd>Decide what the app saves locally, how it shows what is still pending, and what should happen when the connection returns.</dd></div>
+        <div><dt>A user retries the same action</dt><dd>Agree how the app confirms the existing submission or lets the user retry without creating a second record.</dd></div>
+      </dl>
+      <h2>Copy the brief for your first release</h2>
+      <pre class="guide-template">Who will use the app and where:
+One task the first version must complete:
+Target devices and operating systems:
+Required permissions and fallback when denied:
+What must work with a weak or missing connection:
+Accounts, data, and systems the app uses:
+People who will test before launch:
+One success test and one failure test:
+Who owns the developer accounts and release:
+Features we can review after the pilot:</pre>
+      <h2>Choose how your test group will get the app</h2>
+      <p>Agree who will distribute the first build and collect feedback. Apple provides <a href="https://developer.apple.com/testflight/">TestFlight</a> for beta testing. For Android, check <a href="https://support.google.com/googleplay/android-developer/answer/9845334">Google Play’s testing options</a>. Decide who owns the accounts, release assets and updates before work begins.</p>
+      <p>Use the brief to start a <a href="${websiteRoutes.mobile}">mobile app development project</a>. For staff approvals, shared records or a separate dashboard, also outline those workflows in the <a href="${websiteRoutes.softwareBrief}">custom software project brief</a>.</p>`,
+  },
 ];
 
 export const developmentPages = [
@@ -201,6 +233,7 @@ export const developmentPages = [
       <p><a href="/#project-odddoctor">OddDoctor</a> is a public product interface demo that explores appointment cards and an oral-health dashboard using illustrative data. It shows how we organize several tasks into a small-screen interface.</p>
 
       <h2>Scope the first release and get a quote</h2>
+      <p>Use the <a href="${websiteRoutes.mobileBrief}">mobile app project brief</a> to outline the first task, device coverage, and tests for a pilot.</p>
       <p>Send the main task users need to complete, which platforms matter, and any existing designs or API documentation. Include your time zone and who will review milestones. We’ll agree on the features for your first release and provide a written quote in USD. For an app that also requires back-office workflows, see <a href="${websiteRoutes.software}">custom software development</a>.</p>`,
   },
   {
