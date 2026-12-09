@@ -160,7 +160,7 @@ test('all public HTML pages have complete metadata, local assets and working int
   }
   for (const file of files) {
     const html = await readFile(path.join(root, file), 'utf8');
-    assert.equal((html.match(/<h1>/g) || []).length, 1, file);
+    assert.equal((html.match(/<h1(?:\s[^>]*)?>/g) || []).length, 1, file);
     assert.doesNotMatch(html, /Bangalore|Bengaluru|Asia\/Kolkata|UTC\+5:30/i, `${file}: studio location`);
     for (const snippet of [
       'name="description"',

@@ -120,21 +120,39 @@ page('/accessibility/','Accessibility','Accessibility approach and contact infor
 page('/', 'Web Design & Development Studio', company.description, referenceHome());
 page('/work/', 'Selected work', 'See Kesari’s live event website, five interactive demos, and custom software work from Oddwebs.', referenceWork(), 'Work');
 page(kesari.route, 'Kesari Event Website Case Study', kesari.description, `
-${intro('SELECTED WORK / LIVE WEBSITE','Kesari.<br><em>The Memory Studio.</em>','An event website that helps guests find a show, see when it’s on, and move from the lineup to booking.')}
-<figure class="wrap case-image">
-  <img src="/studio/kesari-case.webp" width="1100" height="732" alt="Kesari homepage with a featured event, a Buy Ticket button, and the studio lineup" fetchpriority="high">
-  <figcaption>The Kesari homepage brings featured events and upcoming shows into one view.</figcaption>
-</figure>
-<article class="wrap reading website-reading">
-  <h2>Find a show</h2>
-  <p>Kesari hosts performances, open mics, jam sessions, and workshops. Oddwebs built the site around those events. A featured show introduces one performance, while the studio lineup gives guests a way to browse by event type.</p>
-  <h2>From event details to tickets</h2>
-  <p>The featured event puts the show title, date, time, and ticket action in one place. The lineup repeats that structure across shows, so visitors can compare what’s on and open the event they want to attend.</p>
-  <div class="case-actions">
-    ${link(kesari.url, 'Visit Kesari', 'button light')}
-    ${link('/services/web-development/', 'Explore web development')}
+<section class="kesari-hero" aria-labelledby="kesari-title">
+  <div class="kesari-hero-inner">
+    <div class="kesari-intro">
+      <a class="kesari-back" href="/work/"><span aria-hidden="true">←</span> Selected work</a>
+      <h1 id="kesari-title">Kesari<span aria-hidden="true">.</span></h1>
+      <p class="kesari-client">The Memory Studio</p>
+      <p class="kesari-summary">Oddwebs designed and built Kesari’s live events website. Guests can browse the lineup, pick an event, and book a ticket.</p>
+      ${link(kesari.url, 'Visit the live site', 'button kesari-live')}
+    </div>
+    <figure class="kesari-preview">
+      <figcaption class="kesari-preview-label">
+        <span>Homepage preview</span>
+        <span>thekesari.com</span>
+      </figcaption>
+      <img src="/studio/kesari-case.webp" width="1100" height="732" alt="Kesari homepage showing a featured show, its Buy Ticket button, and the studio lineup" fetchpriority="high">
+    </figure>
   </div>
-</article>`, 'Work');
+</section>
+<section class="wrap kesari-story" aria-labelledby="kesari-story-title">
+  <div class="kesari-story-intro">
+    <h2 id="kesari-story-title">From lineup to ticket.</h2>
+    <p>Kesari hosts performances, open mics, jam sessions, and workshops. The site makes it easy to compare what’s on and find the details for each show.</p>
+  </div>
+  <div class="kesari-flow">
+    <div><h3>Browse the lineup</h3><p>Filter shows by event type and scan the upcoming dates.</p></div>
+    <div><h3>See the details</h3><p>The featured show brings the performer, date, and start time into one view.</p></div>
+    <div><h3>Book a ticket</h3><p>The ticket button sits next to the show details, where guests can act on what they’ve just read.</p></div>
+  </div>
+  <div class="kesari-contact">
+    <h2>Planning a website for your venue?</h2>
+    ${link('/contact/?subject=Web%20development', 'Discuss your project', 'button light')}
+  </div>
+</section>`, 'Work');
 await cp(path.join(root,'public'),out,{recursive:true});
 await mkdir(path.join(out,'studio'),{recursive:true});
 for (const [route, html] of pages) { const dir=path.join(out,route); await mkdir(dir,{recursive:true}); await writeFile(path.join(dir,'index.html'),html); }
