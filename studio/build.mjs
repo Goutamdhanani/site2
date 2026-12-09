@@ -11,12 +11,15 @@ const publishedGuides = [websitePages.find(({route}) => route === websiteRoutes.
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const out = path.join(root, 'dist');
-const [detailStyles, studioStyles] = await Promise.all([
+const [detailStyles, studioStyles, scriptSource] = await Promise.all([
  readFile(path.join(root, 'studio/details.css'), 'utf8'),
  readFile(path.join(root, 'studio/style.css'), 'utf8'),
+ readFile(path.join(root, 'studio/site.js'), 'utf8'),
 ]);
 const stylesheet = `${detailStyles}\n${studioStyles}`.replaceAll('\r\n', '\n');
 const styleVersion = createHash('sha256').update(stylesheet).digest('hex').slice(0, 12);
+const siteScript = scriptSource.replaceAll('\r\n', '\n');
+const scriptVersion = createHash('sha256').update(siteScript).digest('hex').slice(0, 12);
 const searchVerification = [
  "<meta name=\"google-site-verification\" content=\"r1-gpy_bDsp9kM8BaYbUUjhlTJ52_UiknnYtLj4euhc\">",
  '<meta name="msvalidate.01" content="55F20EBA68DC31FCE18510166B4824B5">',
@@ -77,7 +80,7 @@ function shell(title, description, content, route='/', active='', breadcrumbs=[]
   });
  }
  const jsonLd = JSON.stringify(schema).replaceAll('<','\\u003c');
- return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${route === '/' ? searchVerification : ''}<title>${esc(title)} — Oddwebs</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#0c0e0c"><link rel="canonical" href="${company.url}${route}"><link rel="icon" href="/logo.png" type="image/png"><link rel="alternate" type="application/json" href="/site-data.json" title="Oddwebs public site data"><link rel="alternate" type="text/plain" href="/llms.txt" title="Oddwebs AI-readable site index"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)} — Oddwebs"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${company.url}${route}"><meta property="og:image" content="${company.url}/studio/social.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preload" href="/studio/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/studio/style.css?v=${styleVersion}"><script type="application/ld+json">${jsonLd}</script><script src="/studio/site.js" defer></script></head><body>${frameHeader()}<main id="main" tabindex="-1">${content}</main>${frameFooter()}</body></html>`;
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${route === '/' ? searchVerification : ''}<title>${esc(title)} — Oddwebs</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#0c0e0c"><link rel="canonical" href="${company.url}${route}"><link rel="icon" href="/logo.png" type="image/png"><link rel="alternate" type="application/json" href="/site-data.json" title="Oddwebs public site data"><link rel="alternate" type="text/plain" href="/llms.txt" title="Oddwebs AI-readable site index"><meta property="og:type" content="${publishedGuide ? 'article' : 'website'}"><meta property="og:site_name" content="${esc(company.name)}"><meta property="og:title" content="${esc(title)} — Oddwebs"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${company.url}${route}"><meta property="og:image" content="${company.url}/studio/social.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preload" href="/studio/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/studio/style.css?v=${styleVersion}"><script type="application/ld+json">${jsonLd}</script><script src="/studio/site.js?v=${scriptVersion}" defer></script></head><body>${frameHeader()}<main id="main" tabindex="-1">${content}</main>${frameFooter()}</body></html>`;
 }
 function planningTrail(route, name) {
  const parent = route.startsWith('/guides/') ? {href:'/guides/',name:'Project guides'} : {href:'/services/',name:'Services'};
@@ -229,7 +232,7 @@ await mkdir(path.join(out,'studio'),{recursive:true});
 for (const [route, html] of pages) { const dir=path.join(out,route); await mkdir(dir,{recursive:true}); await writeFile(path.join(dir,'index.html'),html); }
 await writeFile(path.join(out,'studio/style.css'), stylesheet);
 await cp(path.join(root,'studio/details.css'),path.join(out,'studio/details.css'));
-await cp(path.join(root,'studio/site.js'),path.join(out,'studio/site.js'));
+await writeFile(path.join(out,'studio/site.js'), siteScript);
 await cp(path.join(root,'assets'),path.join(out,'studio'),{recursive:true});
 await writeFile(path.join(out,'404.html'),shell('Page not found','Find your way back to Oddwebs.',`${intro('404 / A SMALL DETOUR','A little off<br><em>the map.</em>','This page doesn’t exist, but there’s plenty to explore.')}<div class="wrap">${link('/','Back to Oddwebs','button light')}</div>`));
 const publicPages = [...pageIndex.values()];

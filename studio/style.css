@@ -300,6 +300,15 @@ body:has(.kesari-hero) { background: var(--paper); }
   color: #263449;
   font: 400 .9rem/1.8 Consolas, monospace;
 }
+.guide-template-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 8px;
+  color: #4f5d70;
+  font-size: 13px;
+}
 .guide-decisions { margin-block: 22px; }
 .guide-decisions > div { padding: 12px 0; border-top: 1px solid #bec8d6; }
 .guide-decisions dt { font-weight: 600; color: #263449; }

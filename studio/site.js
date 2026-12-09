@@ -83,6 +83,29 @@ addEventListener('pageshow',()=>transition?.classList.remove('leaving'));
 const filters=[...document.querySelectorAll('[data-filter]')];
 filters.forEach(button=>button.addEventListener('click',()=>{let count=0;filters.forEach(other=>{other.classList.toggle('active',other===button);other.setAttribute('aria-pressed',String(other===button));});document.querySelectorAll('[data-category]').forEach(card=>{card.hidden=button.dataset.filter!=='All'&&card.dataset.category!==button.dataset.filter;if(!card.hidden)count++;});const live=document.querySelector('#filter-result');if(live)live.textContent=`Showing ${count} ${count===1?'project':'projects'}.`;}));
 
+for (const template of document.querySelectorAll('.guide-template')) {
+ if (!navigator.clipboard?.writeText) continue;
+ const tools = document.createElement('div');
+ tools.className = 'guide-template-actions';
+ const copy = document.createElement('button');
+ copy.type = 'button';
+ copy.className = 'button light';
+ copy.textContent = 'Copy brief';
+ const status = document.createElement('span');
+ status.setAttribute('role','status');
+ copy.addEventListener('click', async () => {
+  status.textContent = '';
+  try {
+   await navigator.clipboard.writeText(template.textContent);
+   status.textContent = 'Brief copied.';
+  } catch {
+   status.textContent = 'Select the brief below to copy it.';
+  }
+ });
+ tools.append(copy,status);
+ template.before(tools);
+}
+
 const form=document.querySelector('#contact-form');
 if(form){
  const params = new URLSearchParams(location.search);
