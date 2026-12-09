@@ -8,12 +8,12 @@
       "permanent": true
     },
     {
-      "source": "/:page(about|accessibility|contact|privacy|products|research|services|terms|work)",
+      "source": "/:page(about|accessibility|contact|guides|privacy|products|research|services|terms|work)",
       "destination": "/:page/",
       "permanent": true
     },
     {
-      "source": "/:page(about|accessibility|contact|privacy|products|research|services|terms|work)/index.html",
+      "source": "/:page(about|accessibility|contact|guides|privacy|products|research|services|terms|work)/index.html",
       "destination": "/:page/",
       "permanent": true
     },

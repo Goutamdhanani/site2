@@ -4,6 +4,8 @@ export const websiteRoutes = {
   smallBusiness: '/services/small-business-web-design/',
   contractors: '/services/contractor-web-design/',
   cost: '/guides/small-business-website-cost/',
+  redesignChecklist: '/guides/website-redesign-checklist/',
+  projectBrief: '/guides/website-project-brief-template/',
   webDevelopment: '/services/web-development/',
   ecommerce: '/services/ecommerce-development/',
   mobile: '/services/mobile-app-development/',
@@ -11,6 +13,65 @@ export const websiteRoutes = {
 };
 
 export const websiteQuote = `/contact/?subject=${encodeURIComponent('Websites & commerce')}`;
+
+export const buyingGuides = [
+  {
+    route: websiteRoutes.redesignChecklist,
+    title: 'Website Redesign Checklist',
+    description: 'A practical checklist for redesigning a business website. List existing pages, map changed URLs, and test enquiries and search access before launch.',
+    heading: 'Website redesign <em>checklist.</em>',
+    lead: 'Before you approve a redesign, list the pages customers already use and decide which parts of the new site you’ll test before it goes live.',
+    body: `
+      <h2>1. List the pages customers rely on</h2>
+      <p>Export your sitemap and list the pages in your navigation. If you use Search Console or analytics, add the landing pages that bring search visits or enquiries. Keep utility pages in view too, such as booking confirmations and information customers need after purchase.</p>
+      <p>Give each row an owner and a decision. Can the page keep its address? Do two pages cover the same need? If a URL must change, identify the closest replacement and record the reason.</p>
+      <h2>2. Give every changed URL a destination</h2>
+      <p>Keep useful URLs when the redesign only changes a layout. When an address changes and there is a clear replacement, use a permanent redirect straight to the final page. Point menus, contextual links and the sitemap at that final URL.</p>
+      <dl class="guide-decisions">
+        <div><dt>Same page or changed design</dt><dd>Keep the URL. Confirm the updated page loads normally and identifies that address as canonical.</dd></div>
+        <div><dt>Old address with a replacement</dt><dd>Send it directly to the replacement. Check that the destination returns HTTP 200 and serves the same reader need.</dd></div>
+        <div><dt>Removed with no equivalent</dt><dd>Return an appropriate 404 or 410 and remove links to the retired URL.</dd></div>
+      </dl>
+      <p>For domain or URL changes, follow <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">Google’s site move guidance</a>.</p>
+      <h2>3. Run the launch checks on a phone</h2>
+      <ul>
+        <li>Open the main service pages and complete the path to a call, booking, purchase or enquiry.</li>
+        <li>Send one marked test enquiry. Confirm someone receives it and that the form shows the right result.</li>
+        <li>Load a renamed page using an old bookmark and verify the final address. Include a URL with a query parameter if your booking or referral links use one.</li>
+        <li>Check listing links, titles, canonicals, the sitemap, and public indexing settings. Protect staging and remove any staging-only restrictions from the intended production pages.</li>
+      </ul>
+      <h2>4. Check again after launch</h2>
+      <p>Record the launch date. In Search Console, inspect your important URLs and compare similar periods for the same pages and country. Check booking and lead delivery separately from search traffic. If something drops, verify measurement and the affected URLs before changing the rest of the site.</p>
+      <p>Oddwebs applies these checks to its own site. The old address <code>/services/index.html</code> now redirects directly to <a href="/services/">the current services hub</a>. To plan the rest of the redesign, use the <a href="${websiteRoutes.projectBrief}">website project brief template</a>.</p>`,
+  },
+  {
+    route: websiteRoutes.projectBrief,
+    title: 'Website Project Brief Template',
+    description: 'Copy a website project brief that covers your audience, pages, integrations, content, account access and launch checks. Use it to compare project quotes.',
+    heading: 'Website project <em>brief template.</em>',
+    lead: 'Send the same brief to every developer you’re considering. A clear first release makes it easier to compare what each team will build, what you’ll provide, and how you’ll approve the work.',
+    body: `
+      <h2>Copy this project brief</h2>
+      <pre class="guide-template">Business and existing website:
+Primary audience and markets:
+What visitors should do on the site:
+Pages or templates needed for launch:
+Content and photos we already have:
+Who writes, edits and approves content:
+Bookings, forms, payments or integrations:
+Pages and URLs we need to keep:
+Deadline and reason for that date:
+Who owns domain, hosting and tool accounts:
+How we’ll verify the site is ready:
+Ideas we can release later:</pre>
+      <h2>Show what counts as finished</h2>
+      <p>For a venue, a useful first release could show the next few events, let guests check the date and venue, and link to the existing ticket provider. Decide what a staff member needs to edit when a date changes, and who handles ticket questions. <a href="${kesari.route}">See how the live Kesari site presents its lineup and ticket action.</a></p>
+      <p>A service business might need one form that routes each enquiry to the right person. Provide the fields you need, where the enquiry should arrive and how you’ll test a successful delivery. A store can list its checkout provider, product variants and the regions it ships to.</p>
+      <h2>Ask for line items you can compare</h2>
+      <p>Request a written scope that separates design and development, content work, third-party charges, revisions, launch and support. If two quotes include different account ownership or support terms, ask for those details in writing before you select a proposal.</p>
+      <p>For an existing site, add the <a href="${websiteRoutes.redesignChecklist}">redesign launch checklist</a> to the scope. Use the <a href="${websiteRoutes.cost}">small business website cost guide</a> to decide which features belong in the first release.</p>`,
+  },
+];
 
 export const developmentPages = [
   {
@@ -36,6 +97,7 @@ export const developmentPages = [
 
       <h2>Plan your web development quote</h2>
       <p>Share your current URL if you have one, the audiences you serve, the content you want staff to maintain, and the integrations the site needs. Before development starts, we agree on review dates, who will manage hosting and domain access, and a written quote in USD.</p>
+      <p>Use the <a href="${websiteRoutes.projectBrief}">website project brief template</a> to outline a new build. For an existing site, review the <a href="${websiteRoutes.redesignChecklist}">website redesign checklist</a> before launch.</p>
       <p>For a store, explore <a href="${websiteRoutes.ecommerce}">ecommerce website development</a>. For a business workflow with accounts and data, see <a href="${websiteRoutes.software}">custom software development</a>.</p>`,
   },
   {

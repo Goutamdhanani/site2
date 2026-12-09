@@ -274,3 +274,35 @@ body:has(.kesari-hero) { background: var(--paper); }
   .featured-work,
   .kesari-flow { grid-template-columns: minmax(0, 1fr); }
 }
+
+.planning-guides {
+  display: grid;
+  gap: 0;
+  padding-block: 20px clamp(54px, 8vw, 108px);
+}
+.planning-guides article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  align-items: baseline;
+  gap: 12px 42px;
+  padding-block: clamp(20px, 4vw, 44px);
+  border-bottom: 1px solid #bec8d6;
+}
+.planning-guides h2 { margin: 0; font: 400 clamp(24px, 3.8vw, 50px)/1.08 Hedvig, serif; }
+.planning-guides .text-link { color: #263449; font: inherit; }
+.planning-guides p { margin: 0; max-width: 44ch; color: #4f5d70; line-height: 1.65; }
+.guide-template {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: clamp(14px, 3vw, 26px);
+  border: 1px solid #c7cfdb;
+  border-radius: 12px;
+  background: #e4e8ef;
+  color: #263449;
+  font: 400 .9rem/1.8 Consolas, monospace;
+}
+.guide-decisions { margin-block: 22px; }
+.guide-decisions > div { padding: 12px 0; border-top: 1px solid #bec8d6; }
+.guide-decisions dt { font-weight: 600; color: #263449; }
+.guide-decisions dd { margin: 5px 0 0; color: #4f5d70; }
+@media (max-width: 700px) { .planning-guides article { grid-template-columns: minmax(0, 1fr); } }
