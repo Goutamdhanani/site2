@@ -6,6 +6,8 @@ export const websiteRoutes = {
   cost: '/guides/small-business-website-cost/',
   redesignChecklist: '/guides/website-redesign-checklist/',
   projectBrief: '/guides/website-project-brief-template/',
+  storeChecklist: '/guides/ecommerce-launch-checklist/',
+  softwareBrief: '/guides/custom-software-project-brief/',
   webDevelopment: '/services/web-development/',
   ecommerce: '/services/ecommerce-development/',
   mobile: '/services/mobile-app-development/',
@@ -71,6 +73,52 @@ Ideas we can release later:</pre>
       <p>Request a written scope that separates design and development, content work, third-party charges, revisions, launch and support. If two quotes include different account ownership or support terms, ask for those details in writing before you select a proposal.</p>
       <p>For an existing site, add the <a href="${websiteRoutes.redesignChecklist}">redesign launch checklist</a> to the scope. Use the <a href="${websiteRoutes.cost}">small business website cost guide</a> to decide which features belong in the first release.</p>`,
   },
+  {
+    route: websiteRoutes.storeChecklist,
+    title: 'Ecommerce Launch Checklist',
+    description: 'Test a complete online store order before launch, including products, checkout, shipping, order emails, fulfilment and refunds.',
+    heading: 'Ecommerce launch <em>checklist.</em>',
+    lead: 'Test one full order before opening the store. Start on a product page and follow the order through payment, confirmation, fulfilment and refund.',
+    quoteSubject: 'Ecommerce development',
+    body: `
+      <h2>Give the test order an owner</h2>
+      <p>Have one person place the order and another handle it the way the store team will after launch. Use the payment provider’s test mode when available. Pick a realistic product variant, delivery address, and payment method. Record the order ID so the team can compare what the shopper saw with what arrived in the admin.</p>
+      <dl class="guide-decisions">
+        <div><dt>Product to cart</dt><dd>Confirm the correct variant, price, currency and available quantity at each step. Try an unavailable variant and check that the store explains next options.</dd></div>
+        <div><dt>Cart to payment</dt><dd>On a phone, check address entry, delivery options, shipping cost, discounts and the total before payment. Test one valid address in each supported region and one outside your delivery area.</dd></div>
+        <div><dt>Payment to order</dt><dd>Confirm the customer sees a single confirmation and the store receives a single order. In test mode, also try a failed payment and verify that the shopper can recover.</dd></div>
+        <div><dt>Fulfilment to refund</dt><dd>Check the order details, customer emails, stock updates, shipment steps, and one refund. Record who handles exceptions and where those requests arrive.</dd></div>
+      </dl>
+      <h2>Write down what should happen on launch day</h2>
+      <p>Agree which currencies and delivery regions staff will support, which test settings need switching, who controls the payment and domain accounts, and how to pause checkout if orders fail. Decide how you’ll match paid orders to the store’s tracking before relying on conversion reports.</p>
+      <p>If a store changes platforms, check the important product and category URLs using the <a href="${websiteRoutes.redesignChecklist}">redesign checklist</a>. Keep the first release in scope by agreeing which steps are part of the <a href="${websiteRoutes.ecommerce}">ecommerce development project</a>.</p>`,
+  },
+  {
+    route: websiteRoutes.softwareBrief,
+    title: 'Custom Software Project Brief',
+    description: 'Scope a custom software project with a workflow brief covering people, permissions, data, integrations, exceptions and acceptance tests.',
+    heading: 'Custom software <em>project brief.</em>',
+    lead: 'Bring one real workflow to the first project call. Show where it starts, who handles each step, and the exceptions your team has to resolve.',
+    quoteSubject: 'Custom software development',
+    body: `
+      <h2>Describe the current process in one example</h2>
+      <p>Pick a task such as approving a quote, processing a return, or updating a customer record. Share a sanitized example of what arrives, which tools the team opens, what gets approved, and where the result is recorded. Note the step that takes the most staff time or creates the most follow-up work.</p>
+      <h2>Copy this workflow brief</h2>
+      <pre class="guide-template">Process and trigger:
+People who act or approve:
+Information they need:
+What each role can view or change:
+Records or tools that must stay in sync:
+Typical exception and who handles it:
+Existing data we need to move:
+What the first release must do:
+One test that proves the workflow is ready:</pre>
+      <h2>Turn one exception into an acceptance test</h2>
+      <p>Suppose a staff member submits an order that requires approval. Ask what happens when the approver is away, the details change after approval, or a required record is missing. For the first release, agree which of those cases the system needs to handle and write down what the user should see at each step.</p>
+      <h2>Agree who owns the data and handover</h2>
+      <p>List the accounts or integrations the team already owns. Decide what data will move, how the team will verify the migration, and who will make changes after launch. An integration, data migration and ongoing support can each affect the written scope.</p>
+      <p>Use the brief to discuss a <a href="${websiteRoutes.software}">custom software build</a>. If staff need to complete the main task from a phone, include their device and working conditions in the <a href="${websiteRoutes.mobile}">mobile app scope</a>.</p>`,
+  },
 ];
 
 export const developmentPages = [
@@ -124,6 +172,7 @@ export const developmentPages = [
       <p><a href="/#project-oddshoe">OddShoe</a> is our interactive storefront demo for collection browsing, wishlists, and shopping-bag behavior. For the operational side, <a href="/products/odd-form/">Odd Form</a> is a live application for managing orders, customer and supplier records, and order documents.</p>
 
       <h2>Get a quote for your store</h2>
+      <p>Use the <a href="${websiteRoutes.storeChecklist}">ecommerce launch checklist</a> to turn checkout, shipping, order handling, and refund requirements into tests for your scope.</p>
       <p>Share your catalog size, current store URL or product data, sales regions, and any inventory or shipping tools the site needs to connect. We’ll use these details to scope the storefront and integrations and prepare a written quote in USD. For a site without checkout, see our <a href="${websiteRoutes.webDevelopment}">web development services</a>.</p>`,
   },
   {
@@ -171,6 +220,7 @@ export const developmentPages = [
       <p><a href="/products/odd-form/">Odd Form</a> is a live order-management workspace for agencies and shops. Its project scope covers orders, customer and supplier records, and PDF order documents. Our <a href="/work/#private">confidential inventory and point-of-sale project</a> covers product records, barcode workflows, checkout, receipts, returns, and role-based approvals.</p>
 
       <h2>What we need to quote a software project</h2>
+      <p>Start with the <a href="${websiteRoutes.softwareBrief}">custom software project brief</a> to list the roles, systems, exceptions, and checks your first release needs.</p>
       <p>Share the current workflow, user roles, systems involved, and an example of where work slows down. Include any hosting, data retention, or access requirements your team has already agreed on. We’ll use that information to agree on milestones and prepare a written quote in USD. If your first release is mainly for people using phones in the field, see <a href="${websiteRoutes.mobile}">mobile app development</a>.</p>`,
   },
 ];

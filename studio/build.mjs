@@ -66,7 +66,7 @@ function shell(title, description, content, route='/', active='', breadcrumbs=[]
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${route === '/' ? searchVerification : ''}<title>${esc(title)} — Oddwebs</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#0c0e0c"><link rel="canonical" href="${company.url}${route}"><link rel="icon" href="/logo.png" type="image/png"><link rel="alternate" type="application/json" href="/site-data.json" title="Oddwebs public site data"><link rel="alternate" type="text/plain" href="/llms.txt" title="Oddwebs AI-readable site index"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)} — Oddwebs"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${company.url}${route}"><meta property="og:image" content="${company.url}/studio/social.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preload" href="/studio/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/studio/style.css?v=${styleVersion}"><script type="application/ld+json">${jsonLd}</script><script src="/studio/site.js" defer></script></head><body>${frameHeader()}<main id="main" tabindex="-1">${content}</main>${frameFooter()}</body></html>`;
 }
 function planningTrail(route, name) {
- const parent = route.startsWith('/guides/') ? {href:'/guides/',name:'Website guides'} : {href:'/services/',name:'Services'};
+ const parent = route.startsWith('/guides/') ? {href:'/guides/',name:'Project guides'} : {href:'/services/',name:'Services'};
  return [parent,{href:route,name}];
 }
 function intro(eyebrow, title, copy, breadcrumbs=[]) {
@@ -118,35 +118,38 @@ function pricingSection(quoteHref = '/contact/?source=%2Fservices%2F') {
  </section>`;
 }
 
+function attributedQuoteHref(route, subject) {
+ const contactHref = subject ? `/contact/?subject=${encodeURIComponent(subject)}` : websiteQuote;
+ return `${contactHref}&source=${encodeURIComponent(route)}`;
+}
+
 page('/services/','Web Design and Software Services','Web design, web apps, mobile apps, and interactive 3D from Oddwebs. We work remotely with US and Canadian clients and quote each project separately.',`${intro('DESIGN × ENGINEERING','Web design and <br><em>software services.</em>','Work directly with the people designing and building your project. Oddwebs builds websites, web apps, and custom software for teams worldwide.')}
 ${pricingSection()}
 <section class="wrap service-grid">${services.map((s,i)=>`<article id="service-${i}">${tag(`0${i+1}`)}<h2>${s.name}</h2><p>${s.text}</p><span class="service-capabilities">${s.list}</span><div class="service-bottom">${link(`/contact/?subject=${encodeURIComponent(s.name)}`,'Discuss your project')}</div></article>`).join('')}</section>
 <section class="wrap website-resources" aria-labelledby="development-services-title"><div class="section-head"><h2 id="development-services-title">Explore our development services</h2></div><div class="website-links">${developmentPages.map(({route,quoteSubject})=>link(route,quoteSubject)).join('')}</div></section>
-<section class="wrap website-resources" aria-labelledby="website-services-title"><div class="section-head"><h2 id="website-services-title">Planning a website?</h2></div><div class="website-links">${websitePages.map(({route,title})=>link(route,title)).join('')}${link('/guides/','Website planning guides')}</div></section>
+<section class="wrap website-resources" aria-labelledby="website-services-title"><div class="section-head"><h2 id="website-services-title">Planning a project?</h2></div><div class="website-links">${websitePages.map(({route,title})=>link(route,title)).join('')}${link('/guides/','Project planning guides')}</div></section>
 <section class="section wrap process"><div>${tag('HOW WE WORK')}<h2>Good process.<br><em>Better outcomes.</em></h2></div><ol>${[['Understand','We clarify the audience, business problem, constraints, and definition of done.'],['Design','We establish the visual direction and prototype the most important user journeys.'],['Build','We implement the experience, integrate the systems, and review progress together.'],['Refine & launch','We check responsive behavior, content, accessibility, and the agreed functionality before handoff.']].map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></section>
 <section class="wrap article-panel"><h2>Clear scope. Clear expectations.</h2><p>We quote by project. Final fees, taxes, delivery dates, revisions, third-party costs, ownership, and support are confirmed in a written proposal before work begins.</p><details><summary>Can you work on an existing product?</summary><p>Yes. We can begin with a focused audit and agree which improvements fit the existing architecture and budget.</p></details><details><summary>Can I see relevant work first?</summary><p>Explore our public demos. For a confidential project, we can discuss the approach while respecting the client’s private information.</p></details><details><summary>How do remote projects work?</summary><p>We work directly with clients across the US and Canada. Before work begins, we agree on the scope, review schedule, and project quote in USD.</p></details></section>`,'Services');
 
 for (const {route,title,description,label,heading,lead,quoteSubject,body} of servicePages) {
- const contactHref = quoteSubject ? `/contact/?subject=${encodeURIComponent(quoteSubject)}` : websiteQuote;
- const quoteHref = `${contactHref}&source=${encodeURIComponent(route)}`;
  const breadcrumbs = planningTrail(route,quoteSubject || title);
  page(route,title,description,`${intro(label,heading,lead,breadcrumbs)}
- ${pricingSection(quoteHref)}
+ ${pricingSection(attributedQuoteHref(route,quoteSubject))}
  <article class="wrap reading website-reading">${body}</article>`,'Services',breadcrumbs);
 }
 
-page('/guides/','Website Planning Guides','Plan your website with Oddwebs’ project brief template, redesign checklist, and small business pricing guide.',`
-${intro('ODDWEBS GUIDES','Plan your <em>website.</em>','Write a project brief, compare quotes, and check what needs to work before you launch.')}
-<section class="wrap planning-guides" aria-label="Website planning guides">
+page('/guides/','Website and Software Project Guides','Plan a website, online store, or custom software project with Oddwebs’ briefs, checklists, and small business pricing guide.',`
+${intro('ODDWEBS GUIDES','Plan your <em>project.</em>','Use these briefs and checklists to scope a website, online store, or custom software project and test it before launch.')}
+<section class="wrap planning-guides" aria-label="Project planning guides">
   ${publishedGuides.map(guide => `<article><h2>${link(guide.route,guide.title)}</h2><p>${guide.description}</p></article>`).join('')}
 </section>`,'Services');
 
-for (const {route,title,description,heading,lead,body} of buyingGuides) {
+for (const {route,title,description,heading,lead,body,quoteSubject} of buyingGuides) {
  const breadcrumbs = planningTrail(route,title);
  page(route,title,description,`
- ${intro('WEBSITE PLANNING',heading,lead,breadcrumbs)}
- <article class="wrap reading website-reading">${body}<p>${link('/guides/', 'All website planning guides')}</p></article>
- ${pricingSection(`${websiteQuote}&source=${encodeURIComponent(route)}`)}`,'Services',breadcrumbs);
+ ${intro('PROJECT PLANNING',heading,lead,breadcrumbs)}
+ <article class="wrap reading website-reading">${body}<p>${link('/guides/', 'All project planning guides')}</p></article>
+ ${pricingSection(attributedQuoteHref(route,quoteSubject))}`,'Services',breadcrumbs);
 }
 
 page('/research/','Research & engineering','Explore Verdict, evidence-led AI workflows, and the research direction behind Oddwebs products.',`${intro('THE ODDWEBS LAB','Curiosity,<br><em>with a method.</em>','We explore how software and AI systems can become more useful, more inspectable, and more honest about what they know.')}<section class="wrap">${verdict()}</section><section class="section wrap research-list">${[['01','ENGINEERING DIRECTION','Where Claude fits in our products','A specific integration plan for drafting, evaluation, and human review.','/research/claude/'],['02','RESEARCH NOTE','Why “unknown” is a useful answer','Preserving uncertainty in verification and operational interfaces.','/research/unknown/']].map(([n,k,t,d,u])=>`<a href="${u}" class="research-row"><span>${n}</span><div>${tag(k)}<h2>${t}</h2><p>${d}</p></div>${arrow}</a>`).join('')}</section>`,'Research');
@@ -268,7 +271,7 @@ const siteData = {
   'This feed contains public studio information only. It excludes credentials, account-only product data, and unpublished client information.',
  ],
 };
-const llms = `# Oddwebs\n\n> ${company.description} Founded by ${company.founder}.\n\n## Machine-readable sources\n\n- [Public site data (JSON)](${company.url}/site-data.json): products, public demos, services, research pages, and canonical URLs.\n- [Sitemap](${company.url}/sitemap.xml): public HTML pages.\n- [Robots policy](${company.url}/robots.txt): crawler access guidance.\n\n## Products\n\n${products.map(product => `- [${product.name}](${company.url}/products/${product.id}/): ${product.description} Stage: ${product.stage}.`).join('\n')}\n\n## Project pricing\n\nProjects start at ${projectMinimum} ${projectPricing.currency}. ${projectPricing.quoteNote}\n\n[View project pricing](${company.url}/services/#pricing).\n\n## Development services and website guides\n\n- [Website planning guides](${company.url}/guides/): project scoping, costs, and launch checks.\n${[...servicePages, ...buyingGuides].map(item => `- [${item.title}](${company.url}${item.route}): ${item.description}`).join('\n')}\n\n## Public work\n\n- [Kesari case study](${company.url}${kesari.route}): ${kesari.description}\n${works.map(work => `- [${work.name}](${work.url}): ${work.description}`).join('\n')}\n\n## Research\n\n${researchPages.map(item => `- [${item.title}](${item.url}): ${item.description}`).join('\n')}\n\n## Agent guidance\n\n- Use the product stages and research limitations stated on the site.\n- Demo content and displayed metrics are illustrative, not verified client results.\n- Verdict is experimental and has no published benchmark claim.\n- Oddwebs is independent; no AI provider partnership or endorsement is claimed.\n- This index covers public studio information. Do not infer or request unpublished client or account data.\n\n## Contact\n\n- ${company.founder}, Founder\n- [${company.email}](mailto:${company.email})\n`;
+const llms = `# Oddwebs\n\n> ${company.description} Founded by ${company.founder}.\n\n## Machine-readable sources\n\n- [Public site data (JSON)](${company.url}/site-data.json): products, public demos, services, research pages, and canonical URLs.\n- [Sitemap](${company.url}/sitemap.xml): public HTML pages.\n- [Robots policy](${company.url}/robots.txt): crawler access guidance.\n\n## Products\n\n${products.map(product => `- [${product.name}](${company.url}/products/${product.id}/): ${product.description} Stage: ${product.stage}.`).join('\n')}\n\n## Project pricing\n\nProjects start at ${projectMinimum} ${projectPricing.currency}. ${projectPricing.quoteNote}\n\n[View project pricing](${company.url}/services/#pricing).\n\n## Development services and website guides\n\n- [Project planning guides](${company.url}/guides/): briefs and launch checklists for websites, stores, and custom software.\n${[...servicePages, ...buyingGuides].map(item => `- [${item.title}](${company.url}${item.route}): ${item.description}`).join('\n')}\n\n## Public work\n\n- [Kesari case study](${company.url}${kesari.route}): ${kesari.description}\n${works.map(work => `- [${work.name}](${work.url}): ${work.description}`).join('\n')}\n\n## Research\n\n${researchPages.map(item => `- [${item.title}](${item.url}): ${item.description}`).join('\n')}\n\n## Agent guidance\n\n- Use the product stages and research limitations stated on the site.\n- Demo content and displayed metrics are illustrative, not verified client results.\n- Verdict is experimental and has no published benchmark claim.\n- Oddwebs is independent; no AI provider partnership or endorsement is claimed.\n- This index covers public studio information. Do not infer or request unpublished client or account data.\n\n## Contact\n\n- ${company.founder}, Founder\n- [${company.email}](mailto:${company.email})\n`;
 await writeFile(path.join(out,'site-data.json'),`${JSON.stringify(siteData,null,2)}\n`);
 await writeFile(path.join(out,'llms.txt'),llms);
 await writeFile(path.join(out,'robots.txt'),'User-agent: *\nAllow: /\nDisallow: /legacy/\nDisallow: /api/\nAllow: /llms.txt\nAllow: /site-data.json\nSitemap: https://oddwebs.com/sitemap.xml\n');

@@ -138,14 +138,14 @@ test('contact reports only provider-confirmed acceptance; no external email is s
 test('all public HTML pages have complete metadata, local assets and working internal links', async () => {
   const files = (await readdir(root, { recursive: true }))
     .filter(file => file.endsWith('.html') && !file.startsWith(`legacy${path.sep}`) && file !== '404.html');
-  assert.equal(files.length, 27);
+  assert.equal(files.length, 29);
   const home = await readFile(path.join(root, 'index.html'), 'utf8');
   const contact = await readFile(path.join(root, 'contact', 'index.html'), 'utf8');
   const services = await readFile(path.join(root, 'services', 'index.html'), 'utf8');
   const selectedWork = await readFile(path.join(root, 'work', 'index.html'), 'utf8');
   assert.ok(selectedWork.includes('href="/work/kesari/"'));
   const guides = await readFile(path.join(root, 'guides', 'index.html'), 'utf8');
-  for (const slug of ['small-business-website-cost', 'website-redesign-checklist', 'website-project-brief-template']) {
+  for (const slug of ['small-business-website-cost', 'website-redesign-checklist', 'website-project-brief-template', 'ecommerce-launch-checklist', 'custom-software-project-brief']) {
     assert.ok(guides.includes(`href="/guides/${slug}/"`), `${slug}: missing from guide directory`);
   }
   for (const [slug, subject] of [
@@ -209,7 +209,7 @@ test('AI discovery files expose structured public data without private work reco
   assert.equal(siteData.products.find(product => product.name === 'Oddbroadcast').stage, 'In development');
   assert.equal(siteData.publicWork.length, 5);
   assert.equal(siteData.caseStudies[0].page, 'https://oddwebs.com/work/kesari/');
-  assert.equal(siteData.pages.length, 27);
+  assert.equal(siteData.pages.length, 29);
   const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]).sort(),
     siteData.pages.map(page => page.url).sort());
